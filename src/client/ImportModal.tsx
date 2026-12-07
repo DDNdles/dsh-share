@@ -302,7 +302,6 @@ export function ImportModal({
       onClose={closeSafely}
       closeLabel={t('common.close')}
       title={t('import.title')}
-      description={t('import.description')}
       className="dshs-modal"
       footer={
         <div className="dshs-footer-wrap">
