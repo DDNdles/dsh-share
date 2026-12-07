@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Button,
   Checkbox,
@@ -118,10 +118,26 @@ export function ImportModal({
   const [selectedTurns, setSelectedTurns] = useState<Set<number>>(new Set());
   const [pickerOpen, setPickerOpen] = useState(false);
   const [phase, setPhase] = useState<ModalPhase>({ kind: 'editing', error: null });
+  const [scrollFade, setScrollFade] = useState({ top: false, bottom: false });
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const workspaceBtnRef = useRef<HTMLButtonElement>(null);
   const requestAbortRef = useRef<AbortController | null>(null);
+  const turnListRef = useRef<HTMLDivElement | null>(null);
+
+  const updateScrollFade = useCallback(() => {
+    const el = turnListRef.current;
+    if (!el) return;
+    const top = el.scrollTop > 4;
+    const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 4;
+    setScrollFade((prev) => (prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
+  }, []);
+
+  useEffect(() => {
+    if (!showTurnFilter) return;
+    const raf = requestAnimationFrame(updateScrollFade);
+    return () => cancelAnimationFrame(raf);
+  }, [showTurnFilter, preview, updateScrollFade]);
 
   useEffect(() => () => {
     requestAbortRef.current?.abort();
@@ -431,7 +447,15 @@ export function ImportModal({
             </div>
 
             {showTurnFilter && preview.turns.length > 0 && (
-              <div className="dshs-turn-list">
+              <div
+                ref={turnListRef}
+                className={[
+                  'dshs-turn-list',
+                  scrollFade.top ? 'dshs-fade-top' : '',
+                  scrollFade.bottom ? 'dshs-fade-bottom' : '',
+                ].filter(Boolean).join(' ')}
+                onScroll={updateScrollFade}
+              >
                 {preview.turns.map((turn) => {
                   const checked = selectedTurns.has(turn.index);
                   return (

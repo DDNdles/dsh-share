@@ -67,7 +67,7 @@
 
 ### 安装插件
 
-可直接从 [Releases](https://github.com/DDNdles/dsh-share/releases) 下载最新 `dsh-share-0.1.1.tgz`，或从源码自行构建打包：
+可直接从 [Releases](https://github.com/DDNdles/dsh-share/releases) 下载最新 `dsh-share-0.1.2.tgz`，或从源码自行构建打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-share.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.2.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,12 +89,12 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-share-0.1.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-share-0.1.2.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
 安装重启后即刻生效，开箱即用：
-1. **选择性导出与改标题**：点击会话右上角 `...` → **导出 Session 日志**（或右键左侧会话行 → **导出 Session 日志**，或在输入框选择 `/share` → **导出 Session 日志**），在弹窗中编辑导出标题、选择导出全部 / 前 N 轮 / 后 N 轮 / 范围表达式或手动勾选轮次（支持 Shift 连选），一键导出标准 `dsh-session-*.zip`。
+1. **选择性导出与改标题**：点击会话右上角 `...` → **导出 Session 日志**（或右键左侧会话行 → **导出 Session 日志**，或在输入框选择 `/share` → **导出 Session 日志**），在弹窗中编辑导出标题、选择导出全部或自选轮次（支持 `1-3, 5` 范围表达式、勾选与 Shift 连选），一键导出标准 `dsh-session-*.zip`。
 2. **原生导入共享会话**：点击会话右上角 `...` → **导入 Session 日志**（或右键左侧目标工作区 → **导入 Session 日志**，或在输入框选择 `/share` → **导入 Session 日志**），拖入 `.zip`（或 `.jsonl`）即时预览轮次、图片与子会话，选择工作区后点击导入即原生还原并自动打开。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
@@ -104,7 +104,7 @@ node scripts/verify-profile.mjs --profile desktop
 | 界面 / 能力 | 位置 | 特性说明 |
 | --- | --- | --- |
 | **原生「导出 Session 日志」升级** | 会话顶部 `...` 菜单 & 侧边栏会话右键 | 将菜单文案升级为「导出 Session 日志」，弹出含标题编辑与轮次选择器的原生弹窗，并保留「直接导出原版日志」一键回退 |
-| **灵活按轮次/数量裁剪** | 导出弹窗 & 导入弹窗 | 支持「全部」「前 N 轮」「后 N 轮」「自定义勾选」、`1-3, 5` 范围语法、Shift 连选、反选与单轮工具/图片/压缩状态预览 |
+| **灵活按轮次自由裁剪** | 导出弹窗 & 导入弹窗 | 支持「全部」与「自选」模式、`1-3, 5` 范围语法、Shift 连选、全选/反选/清空与单轮工具/图片/压缩状态预览 |
 | **自定义导出/导入标题** | 标题输入框（`80 B` 规范） | 自动写入 `source: { kind: "user" }` 的原生 `session/title` 事件，导入后自动锁定不被 LLM 标题覆盖 |
 | **无损原生会话导入** | 会话顶部 `...` 菜单 & 工作区右键菜单 | 全内存解析 `dsh-session-*.zip` 与 `session.v4.jsonl`，经 `Session.create()` 校验写入持久化并预热缓存，导入完成后直接刷新并打开原生会话 |
 | **附件与子智能体完整迁徙** | `media/*` · `files/*` · `subagents/*` | 自动将图片与文件存入目标端 `ctx.attachments` 并重写引用，为根会话与子会话重新签发全新 ID 并按拓扑顺序还原血缘关系 |

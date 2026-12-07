@@ -18,8 +18,6 @@ import { buildExportZipFilename } from '../core/jsonl.js';
 import {
   formatTurnRangeSpec,
   parseTurnRangeSpec,
-  selectFirstNTurns,
-  selectLastNTurns,
 } from '../core/turns.js';
 import {
   DEFAULT_MAX_TITLE_BYTES,
@@ -30,7 +28,7 @@ import {
 import { downloadSelectiveSessionZip, inspectSessionClient } from './rpc.js';
 
 type Translator = (key: string, params?: Record<string, unknown>) => string;
-type SelectionMode = 'all' | 'first' | 'last' | 'custom';
+type SelectionMode = 'all' | 'custom';
 
 function utf8Bytes(text: string): number {
   return new TextEncoder().encode(text).byteLength;
@@ -72,7 +70,6 @@ export function ExportModal({
 
   const [titleDraft, setTitleDraft] = useState('');
   const [mode, setMode] = useState<SelectionMode>('all');
-  const [countN, setCountN] = useState(5);
   const [selectedSet, setSelectedSet] = useState<Set<number>>(new Set());
   const [rangeText, setRangeText] = useState('');
   const [rangeError, setRangeError] = useState(false);
@@ -81,9 +78,19 @@ export function ExportModal({
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const [doneFilename, setDoneFilename] = useState<string | null>(null);
+  const [scrollFade, setScrollFade] = useState({ top: false, bottom: false });
 
   const lastClickedTurnRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const turnListRef = useRef<HTMLDivElement | null>(null);
+
+  const updateScrollFade = useCallback(() => {
+    const el = turnListRef.current;
+    if (!el) return;
+    const top = el.scrollTop > 4;
+    const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 4;
+    setScrollFade((prev) => (prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
+  }, []);
 
   useEffect(() => {
     const ac = new AbortController();
@@ -100,7 +107,6 @@ export function ExportModal({
         setTitleDraft(res.title);
         const all = res.turns.map((turn) => turn.index);
         setSelectedSet(new Set(all));
-        setCountN(Math.max(1, Math.min(5, all.length || 1)));
         setRangeText(formatTurnRangeSpec(all));
         setMode('all');
         setLoading(false);
@@ -118,13 +124,18 @@ export function ExportModal({
 
   const totalTurns = info?.turns.length ?? 0;
 
+  useEffect(() => {
+    const raf = requestAnimationFrame(updateScrollFade);
+    return () => cancelAnimationFrame(raf);
+  }, [totalTurns, mode, loading, doneFilename, updateScrollFade]);
+
   const selectedSorted = useMemo(
     () => [...selectedSet].sort((a, b) => a - b),
     [selectedSet],
   );
 
   const applyMode = useCallback(
-    (nextMode: SelectionMode, nextCount?: number) => {
+    (nextMode: SelectionMode) => {
       setMode(nextMode);
       setRangeError(false);
       if (totalTurns === 0) {
@@ -132,30 +143,14 @@ export function ExportModal({
         setRangeText('');
         return;
       }
-      const n = Math.max(1, Math.min(nextCount ?? countN, totalTurns));
-      let nextList: number[];
-      if (nextMode === 'all') {
-        nextList = Array.from({ length: totalTurns }, (_, i) => i + 1);
-      } else if (nextMode === 'first') {
-        nextList = selectFirstNTurns(totalTurns, n);
-      } else if (nextMode === 'last') {
-        nextList = selectLastNTurns(totalTurns, n);
-      } else {
-        nextList = selectedSorted;
-      }
+      const nextList = nextMode === 'all'
+        ? Array.from({ length: totalTurns }, (_, i) => i + 1)
+        : selectedSorted;
       setSelectedSet(new Set(nextList));
       setRangeText(formatTurnRangeSpec(nextList));
     },
-    [countN, selectedSorted, totalTurns],
+    [selectedSorted, totalTurns],
   );
-
-  const handleCountChange = (raw: number) => {
-    const clamped = Math.max(1, Math.min(Math.trunc(raw) || 1, Math.max(1, totalTurns)));
-    setCountN(clamped);
-    if (mode === 'first' || mode === 'last') {
-      applyMode(mode, clamped);
-    }
-  };
 
   const toggleTurn = (turnIndex: number, shiftKey: boolean) => {
     setMode('custom');
@@ -227,16 +222,6 @@ export function ExportModal({
   const allSelected = totalTurns === 0 || selectedSorted.length === totalTurns;
   const canExport = !loading && info !== null && !exporting && (totalTurns === 0 || selectedSorted.length > 0) && !rangeError;
 
-  const selectedImageEstimate = useMemo(() => {
-    if (!info) return 0;
-    if (allSelected) return info.imageCount;
-    let sum = 0;
-    for (const turn of info.turns) {
-      if (selectedSet.has(turn.index)) sum += turn.imageCount;
-    }
-    return sum;
-  }, [allSelected, info, selectedSet]);
-
   const handleExport = async () => {
     if (!canExport || !info) return;
     setExporting(true);
@@ -283,13 +268,18 @@ export function ExportModal({
     onClose();
   };
 
+  const turnListClass = [
+    'dshs-turn-list',
+    scrollFade.top ? 'dshs-fade-top' : '',
+    scrollFade.bottom ? 'dshs-fade-bottom' : '',
+  ].filter(Boolean).join(' ');
+
   return (
     <Modal
       open
       onClose={closeSafely}
       closeLabel={t('common.close')}
       title={t('export.title')}
-      description={t('export.description')}
       className="dshs-modal"
       footer={
         doneFilename ? (
@@ -392,15 +382,6 @@ export function ExportModal({
             <div className="dshs-section">
               <div className="dshs-field-header">
                 <span className="dshs-label">{t('export.turnsLabel')}</span>
-                <span className="dshs-hint">
-                  {t('export.selectedSummary', {
-                    selected: String(selectedSorted.length),
-                    total: String(totalTurns),
-                  })}
-                  {selectedImageEstimate > 0
-                    ? ` · ${t('export.imagesCount', { count: String(selectedImageEstimate) })}`
-                    : ''}
-                </span>
               </div>
 
               {totalTurns > 0 ? (
@@ -414,49 +395,10 @@ export function ExportModal({
                       onChange={(next) => applyMode(next)}
                       options={[
                         { value: 'all', label: t('export.modeAll', { total: String(totalTurns) }) },
-                        { value: 'first', label: t('export.modeFirst') },
-                        { value: 'last', label: t('export.modeLast') },
                         { value: 'custom', label: t('export.modeCustom') },
                       ]}
                     />
                   </div>
-
-                  {(mode === 'first' || mode === 'last') && (
-                    <div className="dshs-count-bar">
-                      <span className="dshs-hint">
-                        {mode === 'first' ? t('export.pickFirstLabel') : t('export.pickLastLabel')}
-                      </span>
-                      <div className="dshs-stepper">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          disabled={exporting || countN <= 1}
-                          onClick={() => handleCountChange(countN - 1)}
-                        >
-                          -
-                        </Button>
-                        <input
-                          type="number"
-                          className="dshs-stepper-input"
-                          min={1}
-                          max={totalTurns}
-                          value={countN}
-                          disabled={exporting}
-                          aria-label={t('export.countInputAria')}
-                          onChange={(e) => handleCountChange(Number(e.target.value))}
-                        />
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          disabled={exporting || countN >= totalTurns}
-                          onClick={() => handleCountChange(countN + 1)}
-                        >
-                          +
-                        </Button>
-                      </div>
-                      <span className="dshs-hint">{t('export.turnsUnit')}</span>
-                    </div>
-                  )}
 
                   {mode === 'custom' && (
                     <div className="dshs-count-bar">
@@ -482,8 +424,14 @@ export function ExportModal({
                     </div>
                   )}
 
-                  {/* Interactive Turn Checklist */}
-                  <div className="dshs-turn-list" role="list" aria-label={t('export.turnsLabel')}>
+                  {/* Interactive Turn Checklist with smooth scroll fade */}
+                  <div
+                    ref={turnListRef}
+                    className={turnListClass}
+                    role="list"
+                    aria-label={t('export.turnsLabel')}
+                    onScroll={updateScrollFade}
+                  >
                     {info.turns.map((turn: TurnSummary) => {
                       const checked = selectedSet.has(turn.index);
                       return (

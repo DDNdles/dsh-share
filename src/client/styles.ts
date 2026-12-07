@@ -108,14 +108,29 @@ export const SHARE_CSS = `
   flex-wrap: wrap;
 }
 
-/* Turn list */
+/* Turn list with smooth edge fade when scrollable */
 .dshs-turn-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-height: 280px;
+  gap: 8px;
+  max-height: 292px;
   overflow-y: auto;
-  padding: 2px;
+  padding: 4px 2px 14px;
+}
+
+.dshs-turn-list.dshs-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 32px), transparent 100%);
+}
+
+.dshs-turn-list.dshs-fade-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22px, #000 100%);
+}
+
+.dshs-turn-list.dshs-fade-top.dshs-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22px, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22px, #000 calc(100% - 32px), transparent 100%);
 }
 
 .dshs-turn-card {

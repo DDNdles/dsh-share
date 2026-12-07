@@ -8,47 +8,53 @@
   </g>
   <!-- Eyebrow -->
   <rect x="56" y="50" width="8" height="8" fill="#1F5FC9"/>
-  <text x="74" y="58.5" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#6B6F76">DEEPSEEK HARNESS · PLUGIN · v0.1.1</text>
-  <!-- Icon Tile (curved share arrow matching /share & icon.svg) -->
-  <rect x="56" y="82" width="54" height="54" rx="12" fill="#EEF4FF" stroke="#1F5FC9" stroke-width="1.6"/>
-  <g transform="translate(67 93) scale(2)">
+  <text x="76" y="58.5" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#6B6F76">DEEPSEEK HARNESS · PLUGIN · v0.1.2</text>
+  <!-- Icon Tile (frameless share-arrow inside clean white tile) -->
+  <rect x="56" y="82" width="54" height="54" rx="12" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="1.2"/>
+  <g transform="translate(68 94) scale(1.875)">
     <path d="M14.1256 7.58723C14.3483 7.81942 14.3482 8.18589 14.1254 8.41799L8.6646 14.1077C8.53985 14.2377 8.32031 14.1494 8.32031 13.9692L8.32035 10.2039C8.32035 10.1943 8.31534 10.1864 8.30592 10.1849C8.08306 10.148 5.30067 9.7729 1.50993 13.2904C1.49711 13.3023 1.47561 13.2943 1.4757 13.2768C1.49273 9.87168 3.42001 5.07166 8.29999 5.05835C8.31103 5.05832 8.32035 5.04937 8.32035 5.03832L8.32031 2.03109C8.32031 1.85088 8.53993 1.76259 8.66466 1.89266L14.1256 7.58723Z" fill="none" stroke="#1F5FC9" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <!-- Title -->
-  <text x="128" y="124" font-family="system-ui,-apple-system,'Segoe UI','PingFang SC',sans-serif" font-size="44" font-weight="800" letter-spacing="-1" fill="#15181E">dsh-share</text>
+  <text x="128" y="125" font-family="system-ui,-apple-system,'Segoe UI','PingFang SC',sans-serif" font-size="44" font-weight="800" letter-spacing="-1" fill="#15181E">dsh-share</text>
   <!-- Subtitle -->
-  <text x="56" y="175" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="20" font-weight="600" fill="#2B2F36">原生 Session 日志导入与按轮次选择导出</text>
-  <text x="56" y="207" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#6B6F76">导入 dsh-session-*.zip 直接原生显示并可续聊 · 导出 Session 日志支持选轮次与改标题</text>
-  <!-- Feature Pills -->
-  <g font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="500">
-    <rect x="56" y="238" width="116" height="32" rx="8" fill="#FFFFFF" stroke="#DFDDD5"/>
-    <circle cx="72" cy="254" r="3.5" fill="#1F5FC9"/>
-    <text x="83" y="258.5" fill="#1F2937">原生导入还原</text>
-    <rect x="182" y="238" width="128" height="32" rx="8" fill="#FFFFFF" stroke="#DFDDD5"/>
-    <circle cx="198" cy="254" r="3.5" fill="#3A7BE0"/>
-    <text x="209" y="258.5" fill="#1F2937">按轮次精准导出</text>
-    <rect x="320" y="238" width="126" height="32" rx="8" fill="#FFFFFF" stroke="#DFDDD5"/>
-    <circle cx="336" cy="254" r="3.5" fill="#10B981"/>
-    <text x="347" y="258.5" fill="#1F2937">统一 /share 命令</text>
-  </g>
-  <!-- Right Pipeline Visual Card -->
-  <rect x="616" y="48" width="372" height="244" rx="14" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="1.2"/>
-  <text x="638" y="76" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#6B6F76">SELECTIVE EXPORT  ↔  NATIVE IMPORT</text>
-  <line x1="638" y1="88" x2="966" y2="88" stroke="#ECEAE2"/>
-  <!-- Export step (arrow UP) -->
-  <rect x="638" y="102" width="328" height="52" rx="9" fill="#F8FAFF" stroke="#DBEAFE"/>
-  <rect x="650" y="114" width="28" height="28" rx="7" fill="#EFF6FF"/>
-  <path d="M664 133v-12m0 0l-4 4m4-4l4 4" stroke="#1F5FC9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <text x="688" y="125" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="600" fill="#15181E">导出 Session 日志 · 选轮次与改标题</text>
-  <text x="688" y="143" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="#6B6F76">前N / 后N / 1-3,5 → session.v4.jsonl</text>
-  <!-- Archive badge -->
-  <rect x="706" y="164" width="192" height="24" rx="12" fill="#F1F5F9" stroke="#E2E8F0"/>
-  <text x="802" y="179.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" font-weight="600" fill="#334155">dsh-session-*.zip · 100% 原生</text>
-  <!-- Import step (arrow DOWN) -->
-  <rect x="638" y="198" width="328" height="74" rx="9" fill="#F0FDF4" stroke="#BBF7D0"/>
-  <rect x="650" y="210" width="28" height="28" rx="7" fill="#DCFCE7"/>
-  <path d="M664 218v12m0 0l-4-4m4 4l4-4" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <text x="688" y="222" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="600" fill="#14532D">导入 Session 日志至目标工作区</text>
-  <text x="688" y="240" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#166534">Session.create 校验 · 还原图片/文件/子会话</text>
-  <text x="688" y="258" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#15803D">导入后即刻打开，与自建会话完全一致</text>
+  <text x="56" y="175" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="20" font-weight="700" fill="#2B2F36">原生会话导入 · 按轮次导出与改标题</text>
+  <text x="56" y="204" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#7A7E85">兼容官方 ZIP · 表面安全裁剪 · 附件与子会话完整还原</text>
+  <!-- 4 Metric Columns (matches dsh-toolsearch) -->
+  <text x="56" y="266" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="30" font-weight="800" fill="#15181E">2</text>
+  <text x="56" y="289" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#7A7E85">CORE FLOWS</text>
+  <line x1="198" y1="236" x2="198" y2="292" stroke="#DAD7CE"/>
+  <text x="218" y="266" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="30" font-weight="800" fill="#15181E">1</text>
+  <text x="218" y="289" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#7A7E85">UNIFIED /SHARE</text>
+  <line x1="360" y1="236" x2="360" y2="292" stroke="#DAD7CE"/>
+  <text x="380" y="266" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="30" font-weight="800" fill="#15181E">8</text>
+  <text x="380" y="289" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#7A7E85">UI LOCALES</text>
+  <line x1="488" y1="236" x2="488" y2="292" stroke="#DAD7CE"/>
+  <text x="508" y="266" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="30" font-weight="800" fill="#15181E">0</text>
+  <text x="508" y="289" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#7A7E85">CUSTOM EVENTS</text>
+  <!-- Right Pipeline Timeline (matches dsh-toolsearch) -->
+  <circle cx="640" cy="58" r="3.5" fill="#1F5FC9"/>
+  <text x="662" y="61.5" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="1.4" fill="#7A7E85">SHARE PIPELINE</text>
+  <line x1="640" y1="58" x2="640" y2="206" stroke="#1F5FC9" stroke-width="2"/>
+  <line x1="640" y1="206" x2="640" y2="258" stroke="#B9B6AC" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <!-- Step 1 -->
+  <circle cx="640" cy="106" r="6.5" fill="#F7F6F2" stroke="#1F5FC9" stroke-width="2"/>
+  <text x="662" y="110.5" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#1F5FC9">PICK</text>
+  <text x="716" y="111" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700" fill="#15181E">按轮次勾选与改标题</text>
+  <line x1="866" y1="107" x2="910" y2="107" stroke="#CFCCC2" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+  <text x="984" y="110.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#2B2F36">V4 JSONL</text>
+  <!-- Step 2 -->
+  <circle cx="640" cy="156" r="6.5" fill="#F7F6F2" stroke="#1F5FC9" stroke-width="2"/>
+  <text x="662" y="160.5" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#1F5FC9">PACK</text>
+  <text x="716" y="161" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700" fill="#15181E">表面安全裁剪与打包</text>
+  <line x1="866" y1="157" x2="904" y2="157" stroke="#CFCCC2" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+  <text x="984" y="160.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#2B2F36">IN-MEMORY</text>
+  <!-- Step 3 -->
+  <circle cx="640" cy="206" r="6.5" fill="#F7F6F2" stroke="#1F5FC9" stroke-width="2"/>
+  <text x="662" y="210.5" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#1F5FC9">LOAD</text>
+  <text x="716" y="211" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700" fill="#15181E">原生校验直显并续聊</text>
+  <line x1="866" y1="207" x2="896" y2="207" stroke="#CFCCC2" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+  <text x="984" y="210.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.8" fill="#2B2F36">FIRST-CLASS</text>
+  <!-- Tail note -->
+  <circle cx="640" cy="258" r="6.5" fill="#F7F6F2" stroke="#B9B6AC" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="662" y="262.5" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#8A8E95">完整还原图片附件 · 文件 · 子智能体 · 原生续聊</text>
 </svg>

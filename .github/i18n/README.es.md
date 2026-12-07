@@ -39,7 +39,7 @@ cd dsh-share
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.2.tgz
 ```
 
 Consulta la documentación completa en [English README](README.en.md) o [中文 README](../../README.md).

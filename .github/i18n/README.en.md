@@ -67,7 +67,7 @@
 
 ### Installation
 
-Download `dsh-share-0.1.1.tgz` from [Releases](https://github.com/DDNdles/dsh-share/releases) or build from source:
+Download `dsh-share-0.1.2.tgz` from [Releases](https://github.com/DDNdles/dsh-share/releases) or build from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-share.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **CLI / Web profile:**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.2.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +89,7 @@ node scripts/verify-profile.mjs --profile web
 Install via **Settings → Plugins → Install from file**, or using the bundled CLI while Desktop is closed:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-share-0.1.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-share-0.1.2.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -100,7 +100,7 @@ node scripts/verify-profile.mjs --profile desktop
 | Surface / Capability | Location | Highlights |
 | --- | --- | --- |
 | **Upgraded "Export Session Log"** | Session header `...` menu & sidebar session menu | Upgrades menu copy & icon to **Export Session Log**, opening the turn-selection + title-editing modal with 1-click fallback to raw original ZIP |
-| **Turn-by-Turn & Count Selection** | Export & Import modals | All / First N / Last N / Custom checkboxes, `1-3, 5` range syntax, Shift-click range selection, invert, per-turn tool/image/compaction badges |
+| **Turn-by-Turn Selection** | Export & Import modals | All & Custom modes, `1-3, 5` range syntax, Shift-click range selection, invert/clear, and per-turn tool/image/compaction badges |
 | **Custom Title Editing** | Export & Import modals | Writes a user-pinned `session/title` (`source: { kind: "user" }`) so imported sessions display the chosen title natively |
 | **First-Class Native Import** | Session header `...` & workspace menus | Unpacks `dsh-session-*.zip` or `.jsonl`, validates with `Session.create()`, stores attachments, attaches to chosen workspace, refreshes sidebar & opens immediately |
 | **Subagent & Media Restoration** | `media/*` · `files/*` · `subagents/*` | Restores images/files into `ctx.attachments`, mints fresh non-colliding session IDs, remaps parent-child links in topological order |
