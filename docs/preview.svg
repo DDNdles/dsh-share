@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <defs>
+    <linearGradient id="sh_pv_en_blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="sh_pv_en_teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="300" rx="14" fill="#F5F6FC"/>
+  <!-- Left Panel: Selective Export Modal -->
+  <rect x="20" y="20" width="286" height="260" rx="12" fill="#FFFFFF" stroke="#E4E8F5"/>
+  <text x="34" y="42" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Download Session Log · Turns &amp; Title</text>
+  <!-- Title editor box -->
+  <rect x="34" y="52" width="258" height="28" rx="7" fill="#F8FAFF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="44" y="70" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" fill="#1E293B">PDF Review Walkthrough</text>
+  <rect x="242" y="58" width="42" height="16" rx="8" fill="#DBEAFE"/>
+  <text x="263" y="69" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9" font-weight="600" fill="#1D4ED8">Edited</text>
+  <!-- Mode pills -->
+  <rect x="34" y="88" width="54" height="20" rx="6" fill="#F1F5F9"/>
+  <text x="61" y="101" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.5" fill="#64748B">All (4)</text>
+  <rect x="92" y="88" width="50" height="20" rx="6" fill="#F1F5F9"/>
+  <text x="117" y="101" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.5" fill="#64748B">First N</text>
+  <rect x="146" y="88" width="50" height="20" rx="6" fill="#F1F5F9"/>
+  <text x="171" y="101" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.5" fill="#64748B">Last N</text>
+  <rect x="200" y="88" width="92" height="20" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="246" y="101" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.5" font-weight="600" fill="#1D4ED8">Custom · 2/4</text>
+  <!-- Turn 1 (checked) -->
+  <rect x="34" y="116" width="258" height="36" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.1"/>
+  <rect x="44" y="127" width="14" height="14" rx="4" fill="#2563EB"/>
+  <path d="M47.5 134L50 136.5L54.5 131.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="66" y="131" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="600" fill="#1D4ED8">#1 Generate &amp; present test PDF</text>
+  <text x="66" y="145" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9" fill="#64748B">12 tools · Completed</text>
+  <!-- Turn 2 (checked) -->
+  <rect x="34" y="158" width="258" height="36" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.1"/>
+  <rect x="44" y="169" width="14" height="14" rx="4" fill="#2563EB"/>
+  <path d="M47.5 176L50 178.5L54.5 173.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="66" y="173" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="600" fill="#1D4ED8">#2 Annotate highlighted regions</text>
+  <text x="66" y="187" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9" fill="#64748B">2 images · 6 tools</text>
+  <!-- Turn 3 (unchecked) -->
+  <rect x="34" y="200" width="258" height="30" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="44" y="208" width="14" height="14" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="66" y="219" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" fill="#94A3B8">#3 Scratch debug prompt (skipped)</text>
+  <!-- Export button bar -->
+  <rect x="196" y="242" width="96" height="26" rx="7" fill="url(#sh_pv_en_blue)"/>
+  <text x="244" y="259" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">Export ZIP</text>
+  <text x="36" y="259" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="#64748B">session.v4.jsonl + media/</text>
+  <!-- Connecting arrow -->
+  <path d="M294 150H320" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M316 145L322 150L316 155" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right Panel: Native Restored Session -->
+  <rect x="326" y="20" width="294" height="260" rx="12" fill="#FFFFFF" stroke="#D5DFF8" stroke-width="1.5"/>
+  <path d="M326 32C326 25.3726 331.373 20 338 20H608C614.627 20 620 25.3726 620 32V52H326V32Z" fill="#F8FAFF"/>
+  <line x1="326" y1="52" x2="620" y2="52" stroke="#E5E9F5"/>
+  <circle cx="342" cy="36" r="5" fill="url(#sh_pv_en_teal)"/>
+  <text x="353" y="40" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">PDF Review Walkthrough</text>
+  <rect x="548" y="28" width="60" height="16" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="578" y="39" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9" font-weight="600" fill="#047857">Native UI</text>
+  <!-- Mini sidebar -->
+  <rect x="334" y="60" width="84" height="208" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="342" y="70" width="68" height="20" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="376" y="83" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="8.5" font-weight="600" fill="#1D4ED8">+ Import ZIP</text>
+  <rect x="342" y="98" width="68" height="22" rx="5" fill="#E0E7FF"/>
+  <text x="348" y="112" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="8.5" font-weight="600" fill="#1E3A8A">PDF Review…</text>
+  <rect x="342" y="126" width="68" height="16" rx="4" fill="#FFFFFF"/>
+  <rect x="348" y="132" width="44" height="4" rx="2" fill="#CBD5E1"/>
+  <rect x="342" y="148" width="68" height="16" rx="4" fill="#FFFFFF"/>
+  <rect x="348" y="154" width="52" height="4" rx="2" fill="#CBD5E1"/>
+  <!-- Native conversation bubbles -->
+  <rect x="478" y="64" width="130" height="26" rx="9" fill="#EEF2FF"/>
+  <text x="488" y="81" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.5" fill="#3730A3">Generate &amp; present PDF</text>
+  <rect x="428" y="98" width="180" height="40" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <circle cx="441" cy="112" r="4" fill="#10B981"/>
+  <text x="450" y="115" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.5" font-weight="500" fill="#334155">Full tool calls &amp; reasoning</text>
+  <rect x="440" y="124" width="142" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="466" y="146" width="142" height="36" rx="9" fill="#EEF2FF"/>
+  <rect x="474" y="152" width="24" height="24" rx="5" fill="#BFDBFE" stroke="#60A5FA"/>
+  <text x="506" y="162" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9" font-weight="600" fill="#1D4ED8">2 images restored</text>
+  <text x="506" y="174" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="8.5" fill="#4338CA">Annotate regions</text>
+  <rect x="428" y="232" width="180" height="36" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="440" y="254" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.5" fill="#94A3B8">Continue chatting natively…</text>
+  <circle cx="592" cy="250" r="9" fill="#2563EB"/>
+</svg>

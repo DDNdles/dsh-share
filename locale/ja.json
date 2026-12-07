@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "セッション共有とインポート",
+    "description": "DSHネイティブのセッションログZIPを通常のセッションとして復元し、ターン選択とタイトル編集付きのログ出力を実現",
+    "detail": "docs/DETAIL.md"
+  },
+  "common": {
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "done": "完了",
+    "reset": "リセット"
+  },
+  "command": {
+    "label": "セッション共有",
+    "description": "ターン選択・タイトル編集付きでログをエクスポート、またはセッションZIPをインポート"
+  },
+  "menu": {
+    "exportSession": "セッションをエクスポート / 共有",
+    "importSession": "セッションログをインポート"
+  },
+  "sidebar": {
+    "importTooltip": "セッションログをインポート (.zip)"
+  },
+  "export": {
+    "title": "セッションログをダウンロード",
+    "description": "出力するターンとタイトルを選択し、DSHネイティブ互換のZIPログを生成します。",
+    "loading": "ターン一覧を読み込み中…",
+    "loadFailed": "セッションログの読み込みに失敗しました: {message}",
+    "titleLabel": "エクスポート時のタイトル",
+    "titlePlaceholder": "エクスポートするセッションのタイトルを入力",
+    "titleEdited": "編集済み",
+    "turnsLabel": "エクスポートするターンを選択",
+    "selectedSummary": "{selected} / {total} ターン選択中",
+    "imagesCount": "画像 {count} 枚",
+    "modeAll": "すべて ({total})",
+    "modeFirst": "最初の N 件",
+    "modeLast": "最新の N 件",
+    "modeCustom": "カスタム",
+    "pickFirstLabel": "最初から",
+    "pickLastLabel": "最新から",
+    "countInputAria": "エクスポートするターン数",
+    "turnsUnit": "ターン",
+    "rangePlaceholder": "範囲を指定（例: 1-3, 5 / 全 {total}）",
+    "invalidRange": "範囲の形式が正しくありません。1〜{total} の範囲で指定してください。",
+    "selectAll": "全選択",
+    "invert": "反転",
+    "clear": "解除",
+    "toolsTag": "ツール {count}",
+    "imagesTag": "画像 {count}",
+    "filesTag": "ファイル {count}",
+    "abortedTag": "中断",
+    "compactedTag": "圧縮あり",
+    "emptyPrompt": "（テキストプロンプトなし）",
+    "noTurns": "ターンがありません。メタデータのみエクスポートします。",
+    "includeSubagents": "サブエージェントのログを含める",
+    "includeSubagentsDesc": "{count} 件のサブセッションを検出。ターンを絞り込んだ場合は関連分のみ含まれます",
+    "rawNative": "元のZIPをそのまま保存",
+    "submit": "ZIPをエクスポート",
+    "exporting": "ZIPを作成中…",
+    "successTitle": "ダウンロードを開始しました",
+    "successDesc": "{filename} をダウンロード中（{selected} / {total} ターン）。",
+    "toastStarted": "{filename} のダウンロードを開始しました"
+  },
+  "import": {
+    "title": "セッションログをインポート",
+    "description": "DSHネイティブ形式のセッションZIP（または session.v4.jsonl）をインポートし、会話・添付・サブセッションをネイティブ表示します。",
+    "fileLabel": "セッションアーカイブ",
+    "dropHint": "クリックまたは dsh-session-*.zip をドラッグ＆ドロップ",
+    "acceptHint": "DSHネイティブの .zip または .jsonl に対応",
+    "changeFile": "ファイルを変更",
+    "previewing": "アーカイブを解析中…",
+    "metaTurns": "{count} ターン",
+    "metaImages": "画像 {count} 枚",
+    "metaFiles": "ファイル {count} 件",
+    "metaSubagents": "サブセッション {count} 件",
+    "missingAttachmentsWarn": "エクスポート時に {count} 件の添付ファイルが欠落していましたが、残りの内容はインポート可能です。",
+    "titleLabel": "インポート後のタイトル",
+    "titlePlaceholder": "空欄の場合は元のタイトルを維持",
+    "showTurnFilter": "ターンを絞り込む ({selected}/{total})",
+    "hideTurnFilter": "ターン絞り込みを閉じる",
+    "workspaceLabel": "インポート先ワークスペース",
+    "chooseWorkspace": "ワークスペースを選択",
+    "noWorkspaces": "利用可能なワークスペースがありません。先にサイドバーから追加してください。",
+    "openAfterImport": "インポート後に自動で開く",
+    "openAfterImportDesc": "インポート完了後に一覧を更新し、新しいセッションを開きます",
+    "submit": "インポート",
+    "progressUploading": "アップロード中 {percent}%…",
+    "progressReading": "アーカイブを検証中…",
+    "progressAttachments": "添付ファイルを保存中 {done}/{total}…",
+    "progressWriting": "セッションを書き込み中 {done}/{total}…",
+    "progressAttaching": "ワークスペースに関連付け中…",
+    "doneTitle": "インポート完了",
+    "doneDesc": "「{title}」（{turns} ターン）をワークスペース「{workspace}」にインポートしました。",
+    "openSession": "セッションを開く",
+    "toastSuccess": "セッション「{title}」をインポートしました",
+    "errorTooLarge": "ファイルサイズが上限（{limit}）を超えています。"
+  },
+  "settings": {
+    "nav": "セッション共有",
+    "saved": "保存しました",
+    "interceptNative": {
+      "title": "標準の「セッションログをダウンロード」を拡張",
+      "desc": "セッションメニューや /export 実行時にターン選択・タイトル編集ダイアログを開きます"
+    },
+    "includeSubagents": {
+      "title": "デフォルトでサブエージェントを含める",
+      "desc": "エクスポート時に関連サブセッションと添付ファイルも同梱します"
+    },
+    "openAfterImport": {
+      "title": "インポート完了後に自動で開く",
+      "desc": "一覧を更新してインポート直後のネイティブセッションを表示します"
+    },
+    "titleInFilename": {
+      "title": "ZIPファイル名にタイトルを含める",
+      "desc": "sessionId の代わりに dsh-session-<タイトル>.zip の形式で保存します"
+    },
+    "quickImport": {
+      "title": "クイックインポート",
+      "desc": "サイドバーのボタン、ワークスペースの右クリックメニュー、または /share import からも実行できます",
+      "button": "セッションログをインポート"
+    }
+  },
+  "errors": {
+    "load": "設定を読み込めませんでした。",
+    "save": "設定の保存に失敗しました。"
+  }
+}

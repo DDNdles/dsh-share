@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "Compartilhar e importar sessões",
+    "description": "Importe logs nativos de sessão do DSH como sessões nativas e aprimore o download com seleção de turnos e título editável",
+    "detail": "docs/DETAIL.md"
+  },
+  "common": {
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "done": "Concluído",
+    "reset": "Redefinir"
+  },
+  "command": {
+    "label": "Compartilhar sessão",
+    "description": "Exportar turnos selecionados com título personalizado ou importar um ZIP de sessão"
+  },
+  "menu": {
+    "exportSession": "Exportar / Compartilhar sessão",
+    "importSession": "Importar log de sessão"
+  },
+  "sidebar": {
+    "importTooltip": "Importar log de sessão (.zip)"
+  },
+  "export": {
+    "title": "Baixar log de sessão",
+    "description": "Escolha quais turnos incluir e personalize o título antes de gerar o ZIP nativo do DSH.",
+    "loading": "Carregando turnos da sessão…",
+    "loadFailed": "Falha ao ler log da sessão: {message}",
+    "titleLabel": "Título da sessão exportada",
+    "titlePlaceholder": "Digite o título para exportação",
+    "titleEdited": "Editado",
+    "turnsLabel": "Selecionar turnos",
+    "selectedSummary": "{selected} / {total} turnos selecionados",
+    "imagesCount": "{count} imagens",
+    "modeAll": "Todos ({total})",
+    "modeFirst": "Primeiros N",
+    "modeLast": "Últimos N",
+    "modeCustom": "Manual",
+    "pickFirstLabel": "Exportar primeiros",
+    "pickLastLabel": "Exportar últimos",
+    "countInputAria": "Número de turnos",
+    "turnsUnit": "turnos",
+    "rangePlaceholder": "Intervalo, ex. 1-3, 5 (de {total})",
+    "invalidRange": "Intervalo inválido. Use números ou faixas entre 1 e {total}.",
+    "selectAll": "Todos",
+    "invert": "Inverter",
+    "clear": "Limpar",
+    "toolsTag": "{count} ferramentas",
+    "imagesTag": "{count} img",
+    "filesTag": "{count} arquivos",
+    "abortedTag": "Interrompido",
+    "compactedTag": "Compactado",
+    "emptyPrompt": "(Sem texto)",
+    "noTurns": "Nenhum turno nesta sessão; apenas metadados serão exportados.",
+    "includeSubagents": "Incluir subagentes",
+    "includeSubagentsDesc": "{count} subsessões encontradas; ao filtrar turnos apenas as referenciadas são incluídas",
+    "rawNative": "Baixar original completo",
+    "submit": "Exportar ZIP",
+    "exporting": "Empacotando ZIP…",
+    "successTitle": "Download iniciado",
+    "successDesc": "Baixando {filename} ({selected} de {total} turnos).",
+    "toastStarted": "Baixando {filename}"
+  },
+  "import": {
+    "title": "Importar log de sessão",
+    "description": "Importe um ZIP nativo do DSH (ou session.v4.jsonl) para restaurar histórico, anexos e subagentes nativamente.",
+    "fileLabel": "Arquivo da sessão",
+    "dropHint": "Clique ou arraste um arquivo dsh-session-*.zip aqui",
+    "acceptHint": "Suporta arquivos .zip nativos do DSH ou .jsonl",
+    "changeFile": "Trocar arquivo",
+    "previewing": "Analisando arquivo…",
+    "metaTurns": "{count} turnos",
+    "metaImages": "{count} imagens",
+    "metaFiles": "{count} arquivos",
+    "metaSubagents": "{count} subagentes",
+    "missingAttachmentsWarn": "Faltaram {count} anexo(s) na exportação; o restante será importado normalmente.",
+    "titleLabel": "Título da sessão importada",
+    "titlePlaceholder": "Deixe vazio para manter o título original",
+    "showTurnFilter": "Filtrar turnos ({selected}/{total})",
+    "hideTurnFilter": "Ocultar filtro",
+    "workspaceLabel": "Workspace de destino",
+    "chooseWorkspace": "Escolher workspace",
+    "noWorkspaces": "Nenhum workspace disponível. Adicione um na barra lateral primeiro.",
+    "openAfterImport": "Abrir sessão após importar",
+    "openAfterImportDesc": "Atualiza a barra lateral e abre a nova sessão automaticamente",
+    "submit": "Importar sessão",
+    "progressUploading": "Enviando {percent}%…",
+    "progressReading": "Validando arquivo…",
+    "progressAttachments": "Salvando anexos {done}/{total}…",
+    "progressWriting": "Gravando sessão nativa {done}/{total}…",
+    "progressAttaching": "Vinculando ao workspace…",
+    "doneTitle": "Sessão importada",
+    "doneDesc": "\"{title}\" ({turns} turnos) importada nativamente em \"{workspace}\".",
+    "openSession": "Abrir sessão",
+    "toastSuccess": "Sessão \"{title}\" importada",
+    "errorTooLarge": "O arquivo excede o tamanho máximo permitido ({limit})."
+  },
+  "settings": {
+    "nav": "Compartilhar sessão",
+    "saved": "Salvo",
+    "interceptNative": {
+      "title": "Aprimorar «Baixar log de sessão» nativo",
+      "desc": "Abre o diálogo de seleção de turnos e edição de título ao baixar ou usar /export"
+    },
+    "includeSubagents": {
+      "title": "Incluir subagentes por padrão",
+      "desc": "Empacota subsessões descendentes e anexos na exportação"
+    },
+    "openAfterImport": {
+      "title": "Abrir sessão automaticamente após importar",
+      "desc": "Atualiza a lista e abre a sessão recém-importada"
+    },
+    "titleInFilename": {
+      "title": "Incluir título no nome do ZIP",
+      "desc": "Salva como dsh-session-<título>.zip em vez do ID bruto"
+    },
+    "quickImport": {
+      "title": "Importação rápida",
+      "desc": "Também disponível pela barra lateral, menu do workspace ou /share import",
+      "button": "Importar log de sessão"
+    }
+  },
+  "errors": {
+    "load": "Não foi possível carregar as configurações.",
+    "save": "Falha ao salvar configurações."
+  }
+}

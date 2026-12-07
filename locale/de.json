@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "Sitzungen teilen & importieren",
+    "description": "Native DSH-Sitzungslogs direkt importieren und den Sitzungslog-Download um Rundenauswahl und benutzerdefinierte Titel erweitern",
+    "detail": "docs/DETAIL.md"
+  },
+  "common": {
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "done": "Fertig",
+    "reset": "Zurücksetzen"
+  },
+  "command": {
+    "label": "Sitzung teilen",
+    "description": "Ausgewählte Runden mit eigenem Titel exportieren oder ein Sitzungslog-ZIP importieren"
+  },
+  "menu": {
+    "exportSession": "Sitzung exportieren / teilen",
+    "importSession": "Sitzungslog importieren"
+  },
+  "sidebar": {
+    "importTooltip": "Sitzungslog importieren (.zip)"
+  },
+  "export": {
+    "title": "Sitzungslog herunterladen",
+    "description": "Wählen Sie die gewünschten Gesprächsrunden aus und passen Sie bei Bedarf den Titel für das native DSH-ZIP-Archiv an.",
+    "loading": "Gesprächsrunden werden geladen…",
+    "loadFailed": "Sitzungslog konnte nicht geladen werden: {message}",
+    "titleLabel": "Titel der exportierten Sitzung",
+    "titlePlaceholder": "Titel für den Export eingeben",
+    "titleEdited": "Geändert",
+    "turnsLabel": "Runden zum Export auswählen",
+    "selectedSummary": "{selected} / {total} Runden ausgewählt",
+    "imagesCount": "{count} Bilder",
+    "modeAll": "Alle ({total})",
+    "modeFirst": "Erste N",
+    "modeLast": "Letzte N",
+    "modeCustom": "Auswahl",
+    "pickFirstLabel": "Erste",
+    "pickLastLabel": "Letzte",
+    "countInputAria": "Anzahl der Runden",
+    "turnsUnit": "Runden",
+    "rangePlaceholder": "Bereich, z. B. 1-3, 5 (von {total})",
+    "invalidRange": "Ungültiger Bereich. Bitte Zahlen oder Bereiche zwischen 1 und {total} angeben.",
+    "selectAll": "Alle",
+    "invert": "Umkehren",
+    "clear": "Leeren",
+    "toolsTag": "{count} Tools",
+    "imagesTag": "{count} Bilder",
+    "filesTag": "{count} Dateien",
+    "abortedTag": "Abgebrochen",
+    "compactedTag": "Komprimiert",
+    "emptyPrompt": "(Kein Text-Prompt)",
+    "noTurns": "Keine Runden vorhanden; Metadaten werden direkt exportiert.",
+    "includeSubagents": "Subagent-Sitzungen einschließen",
+    "includeSubagentsDesc": "{count} zugehörige Subagent-Sitzungen gefunden; beim Zuschneiden werden nur referenzierte eingeschlossen",
+    "rawNative": "Original-ZIP direkt laden",
+    "submit": "ZIP exportieren",
+    "exporting": "ZIP wird erstellt…",
+    "successTitle": "Export gestartet",
+    "successDesc": "{filename} wird heruntergeladen ({selected} von {total} Runden).",
+    "toastStarted": "Download gestartet: {filename}"
+  },
+  "import": {
+    "title": "Sitzungslog importieren",
+    "description": "Importieren Sie ein natives DSH-Sitzungs-ZIP (oder session.v4.jsonl) inklusive Verlauf, Anhängen und Subagents.",
+    "fileLabel": "Sitzungsarchiv",
+    "dropHint": "Klicken oder dsh-session-*.zip hier ablegen",
+    "acceptHint": "Unterstützt native DSH-.zip-Archive und .jsonl-Logs",
+    "changeFile": "Datei ändern",
+    "previewing": "Archiv wird geprüft…",
+    "metaTurns": "{count} Runden",
+    "metaImages": "{count} Bilder",
+    "metaFiles": "{count} Dateien",
+    "metaSubagents": "{count} Subagents",
+    "missingAttachmentsWarn": "Im Archiv fehlten beim Export {count} Anhänge; der übrige Inhalt wird normal importiert.",
+    "titleLabel": "Titel nach dem Import",
+    "titlePlaceholder": "Leer lassen für Originaltitel",
+    "showTurnFilter": "Runden filtern ({selected}/{total})",
+    "hideTurnFilter": "Filter ausblenden",
+    "workspaceLabel": "Ziel-Workspace",
+    "chooseWorkspace": "Workspace auswählen",
+    "noWorkspaces": "Kein Workspace registriert. Bitte zuerst links einen Workspace hinzufügen.",
+    "openAfterImport": "Sitzung nach Import öffnen",
+    "openAfterImportDesc": "Liste aktualisieren und direkt zur importierten Sitzung wechseln",
+    "submit": "Sitzung importieren",
+    "progressUploading": "Hochladen {percent}%…",
+    "progressReading": "Archiv wird geprüft…",
+    "progressAttachments": "Anhänge speichern {done}/{total}…",
+    "progressWriting": "Sitzung wird geschrieben {done}/{total}…",
+    "progressAttaching": "Mit Workspace verknüpfen…",
+    "doneTitle": "Sitzung importiert",
+    "doneDesc": "„{title}“ ({turns} Runden) wurde nativ in „{workspace}“ importiert.",
+    "openSession": "Sitzung öffnen",
+    "toastSuccess": "Sitzung „{title}“ importiert",
+    "errorTooLarge": "Die Datei überschreitet das Limit ({limit})."
+  },
+  "settings": {
+    "nav": "Sitzung teilen",
+    "saved": "Gespeichert",
+    "interceptNative": {
+      "title": "Nativen Sitzungslog-Download erweitern",
+      "desc": "Zeigt bei „Sitzungslog herunterladen“ oder /export den Dialog für Rundenauswahl und Titelbearbeitung"
+    },
+    "includeSubagents": {
+      "title": "Subagents standardmäßig einschließen",
+      "desc": "Verknüpfte Subagent-Logs und Anhänge beim Export mitverpacken"
+    },
+    "openAfterImport": {
+      "title": "Importierte Sitzung automatisch öffnen",
+      "desc": "Seitenleiste aktualisieren und direkt zur neuen Sitzung springen"
+    },
+    "titleInFilename": {
+      "title": "Sitzungstitel im ZIP-Dateinamen verwenden",
+      "desc": "Speichert als dsh-session-<Titel>.zip statt nur mit der Session-ID"
+    },
+    "quickImport": {
+      "title": "Schnellimport",
+      "desc": "Auch jederzeit über die Seitenleiste, das Workspace-Menü oder /share import erreichbar",
+      "button": "Sitzungslog importieren"
+    }
+  },
+  "errors": {
+    "load": "Einstellungen konnten nicht geladen werden.",
+    "save": "Einstellungen konnten nicht gespeichert werden."
+  }
+}

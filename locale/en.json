@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "Session Share & Import",
+    "description": "Import native DSH session logs back as first-class sessions and upgrade Download Session Log with turn-by-turn selection and custom titles",
+    "detail": "docs/DETAIL.md"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "done": "Done",
+    "reset": "Reset"
+  },
+  "command": {
+    "label": "Session Share",
+    "description": "Export selected turns with a custom title, or import a shared session log ZIP"
+  },
+  "menu": {
+    "exportSession": "Export / Share Session",
+    "importSession": "Import Session Log"
+  },
+  "sidebar": {
+    "importTooltip": "Import session log (.zip)"
+  },
+  "export": {
+    "title": "Download Session Log",
+    "description": "Choose which turns to include and optionally customize the session title before exporting a native DSH ZIP archive.",
+    "loading": "Inspecting session turns…",
+    "loadFailed": "Failed to inspect session log: {message}",
+    "titleLabel": "Exported Session Title",
+    "titlePlaceholder": "Enter a title for the exported session",
+    "titleEdited": "Edited",
+    "turnsLabel": "Select Turns to Export",
+    "selectedSummary": "{selected} / {total} turns selected",
+    "imagesCount": "{count} images",
+    "modeAll": "All ({total})",
+    "modeFirst": "First N",
+    "modeLast": "Last N",
+    "modeCustom": "Custom",
+    "pickFirstLabel": "Export first",
+    "pickLastLabel": "Export last",
+    "countInputAria": "Number of turns to export",
+    "turnsUnit": "turns",
+    "rangePlaceholder": "Range, e.g. 1-3, 5 (out of {total})",
+    "invalidRange": "Invalid range. Enter turn numbers or ranges between 1 and {total} (e.g. 1-3, 5).",
+    "selectAll": "All",
+    "invert": "Invert",
+    "clear": "Clear",
+    "toolsTag": "{count} tools",
+    "imagesTag": "{count} img",
+    "filesTag": "{count} files",
+    "abortedTag": "Aborted",
+    "compactedTag": "Compacted",
+    "emptyPrompt": "(No text prompt)",
+    "noTurns": "This session has no turns yet; metadata will be exported as-is.",
+    "includeSubagents": "Include subagent sessions",
+    "includeSubagentsDesc": "{count} descendant sessions found; only subagents referenced by selected turns are included when slicing",
+    "rawNative": "Download raw original",
+    "submit": "Export ZIP",
+    "exporting": "Packing ZIP…",
+    "successTitle": "Session export started",
+    "successDesc": "Downloading {filename} ({selected} of {total} turns).",
+    "toastStarted": "Downloading {filename}"
+  },
+  "import": {
+    "title": "Import Session Log",
+    "description": "Import a native DSH session ZIP archive (or session.v4.jsonl) to restore conversation history, attachments, and subagents natively.",
+    "fileLabel": "Session Archive File",
+    "dropHint": "Click to choose or drop a dsh-session-*.zip here",
+    "acceptHint": "Accepts native DSH .zip archives or .jsonl session logs",
+    "changeFile": "Change File",
+    "previewing": "Inspecting archive…",
+    "metaTurns": "{count} turns",
+    "metaImages": "{count} images",
+    "metaFiles": "{count} files",
+    "metaSubagents": "{count} subagents",
+    "missingAttachmentsWarn": "This archive reported {count} missing attachment(s) at export time; the remaining content will still import normally.",
+    "titleLabel": "Imported Session Title",
+    "titlePlaceholder": "Leave blank to keep original title",
+    "showTurnFilter": "Filter turns ({selected}/{total})",
+    "hideTurnFilter": "Hide turn filter",
+    "workspaceLabel": "Target Workspace",
+    "chooseWorkspace": "Choose a workspace",
+    "noWorkspaces": "No workspaces registered yet. Add a workspace in the sidebar first.",
+    "openAfterImport": "Open session after import",
+    "openAfterImportDesc": "Automatically refresh the sidebar and open the imported session",
+    "submit": "Import Session",
+    "progressUploading": "Uploading {percent}%…",
+    "progressReading": "Validating archive…",
+    "progressAttachments": "Storing attachments {done}/{total}…",
+    "progressWriting": "Writing native session {done}/{total}…",
+    "progressAttaching": "Attaching to workspace…",
+    "doneTitle": "Session imported",
+    "doneDesc": "Imported \"{title}\" ({turns} turns) natively into workspace \"{workspace}\".",
+    "openSession": "Open Session",
+    "toastSuccess": "Imported session \"{title}\"",
+    "errorTooLarge": "Archive exceeds the maximum allowed size ({limit})."
+  },
+  "settings": {
+    "nav": "Session Share",
+    "saved": "Saved",
+    "interceptNative": {
+      "title": "Enhance native Download Session Log",
+      "desc": "Open the turn-selection and title-editing dialog when clicking Download Session Log or running /export"
+    },
+    "includeSubagents": {
+      "title": "Include subagent sessions by default",
+      "desc": "Bundle descendant subagent logs and their attachments when exporting"
+    },
+    "openAfterImport": {
+      "title": "Open session automatically after import",
+      "desc": "Refresh the session list and jump directly into the newly imported session"
+    },
+    "titleInFilename": {
+      "title": "Include session title in ZIP filename",
+      "desc": "Name exported files dsh-session-<title>.zip instead of using the raw session ID"
+    },
+    "quickImport": {
+      "title": "Quick Session Import",
+      "desc": "You can also import anytime from the sidebar button, workspace context menu, or /share import",
+      "button": "Import Session Log"
+    }
+  },
+  "errors": {
+    "load": "Unable to load Session Share settings.",
+    "save": "Failed to save settings."
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.tmp-install/
+*.tgz
+.DS_Store

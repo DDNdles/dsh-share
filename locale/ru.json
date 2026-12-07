@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "Обмен и импорт сессий",
+    "description": "Нативный импорт ZIP-логов сессий DSH и расширенный экспорт с выбором раундов и редактированием заголовка",
+    "detail": "docs/DETAIL.md"
+  },
+  "common": {
+    "close": "Закрыть",
+    "cancel": "Отмена",
+    "done": "Готово",
+    "reset": "Сбросить"
+  },
+  "command": {
+    "label": "Обмен сессией",
+    "description": "Экспорт выбранных раундов с новым заголовком или импорт ZIP-лога сессии"
+  },
+  "menu": {
+    "exportSession": "Экспорт / Поделиться сессией",
+    "importSession": "Импорт лога сессии"
+  },
+  "sidebar": {
+    "importTooltip": "Импорт лога сессии (.zip)"
+  },
+  "export": {
+    "title": "Скачать лог сессии",
+    "description": "Выберите нужные раунды диалога и при желании измените заголовок перед экспортом ZIP-архива DSH.",
+    "loading": "Загрузка раундов сессии…",
+    "loadFailed": "Не удалось прочитать лог сессии: {message}",
+    "titleLabel": "Заголовок экспортируемой сессии",
+    "titlePlaceholder": "Введите заголовок сессии",
+    "titleEdited": "Изменён",
+    "turnsLabel": "Выбор раундов",
+    "selectedSummary": "Выбрано {selected} / {total} раундов",
+    "imagesCount": "{count} изобр.",
+    "modeAll": "Все ({total})",
+    "modeFirst": "Первые N",
+    "modeLast": "Последние N",
+    "modeCustom": "Вручную",
+    "pickFirstLabel": "Первые",
+    "pickLastLabel": "Последние",
+    "countInputAria": "Количество раундов",
+    "turnsUnit": "раундов",
+    "rangePlaceholder": "Диапазон, напр. 1-3, 5 (из {total})",
+    "invalidRange": "Некорректный диапазон. Укажите числа или диапазоны от 1 до {total}.",
+    "selectAll": "Все",
+    "invert": "Инвертировать",
+    "clear": "Сбросить",
+    "toolsTag": "{count} инстр.",
+    "imagesTag": "{count} изобр.",
+    "filesTag": "{count} файлов",
+    "abortedTag": "Прерван",
+    "compactedTag": "Со сжатием",
+    "emptyPrompt": "(Без текста)",
+    "noTurns": "В сессии пока нет раундов; будут экспортированы метаданные.",
+    "includeSubagents": "Включить субагентов",
+    "includeSubagentsDesc": "Найдено {count} дочерних сессий; при фильтрации включаются только связанные с выбранными раундами",
+    "rawNative": "Скачать оригинал без изменений",
+    "submit": "Экспорт ZIP",
+    "exporting": "Сборка ZIP…",
+    "successTitle": "Скачивание началось",
+    "successDesc": "Загрузка {filename} ({selected} из {total} раундов).",
+    "toastStarted": "Загрузка {filename}"
+  },
+  "import": {
+    "title": "Импорт лога сессии",
+    "description": "Импортируйте ZIP-архив DSH (или session.v4.jsonl) для нативного восстановления диалога, вложений и субагентов.",
+    "fileLabel": "Файл архива сессии",
+    "dropHint": "Нажмите или перетащите dsh-session-*.zip сюда",
+    "acceptHint": "Поддерживаются нативные .zip архивы DSH и .jsonl логи",
+    "changeFile": "Сменить файл",
+    "previewing": "Чтение архива…",
+    "metaTurns": "{count} раундов",
+    "metaImages": "{count} изобр.",
+    "metaFiles": "{count} файлов",
+    "metaSubagents": "{count} субагентов",
+    "missingAttachmentsWarn": "При экспорте отсутствовало {count} влож.; остальное содержимое импортируется полностью.",
+    "titleLabel": "Заголовок после импорта",
+    "titlePlaceholder": "Оставьте пустым для исходного заголовка",
+    "showTurnFilter": "Фильтр раундов ({selected}/{total})",
+    "hideTurnFilter": "Скрыть фильтр",
+    "workspaceLabel": "Целевое рабочее пространство",
+    "chooseWorkspace": "Выберите рабочее пространство",
+    "noWorkspaces": "Нет доступных рабочих пространств. Сначала добавьте его на боковой панели.",
+    "openAfterImport": "Открыть сессию после импорта",
+    "openAfterImportDesc": "Обновить список и сразу перейти к импортированной сессии",
+    "submit": "Импортировать",
+    "progressUploading": "Загрузка {percent}%…",
+    "progressReading": "Проверка архива…",
+    "progressAttachments": "Сохранение вложений {done}/{total}…",
+    "progressWriting": "Запись сессии {done}/{total}…",
+    "progressAttaching": "Привязка к рабочему пространству…",
+    "doneTitle": "Сессия импортирована",
+    "doneDesc": "«{title}» ({turns} раундов) импортирована в «{workspace}».",
+    "openSession": "Открыть сессию",
+    "toastSuccess": "Сессия «{title}» импортирована",
+    "errorTooLarge": "Размер файла превышает лимит ({limit})."
+  },
+  "settings": {
+    "nav": "Обмен сессиями",
+    "saved": "Сохранено",
+    "interceptNative": {
+      "title": "Расширить стандартное «Скачать лог сессии»",
+      "desc": "Открывать диалог выбора раундов и заголовка при скачивании или команде /export"
+    },
+    "includeSubagents": {
+      "title": "Включать субагентов по умолчанию",
+      "desc": "Добавлять дочерние сессии и их вложения в экспортируемый архив"
+    },
+    "openAfterImport": {
+      "title": "Автоматически открывать сессию после импорта",
+      "desc": "Обновлять боковую панель и переходить к импортированной сессии"
+    },
+    "titleInFilename": {
+      "title": "Добавлять заголовок в имя ZIP-файла",
+      "desc": "Использовать dsh-session-<заголовок>.zip вместо исходного ID сессии"
+    },
+    "quickImport": {
+      "title": "Быстрый импорт",
+      "desc": "Также доступен через боковую панель, меню рабочего пространства или /share import",
+      "button": "Импорт лога сессии"
+    }
+  },
+  "errors": {
+    "load": "Не удалось загрузить настройки.",
+    "save": "Не удалось сохранить настройки."
+  }
+}
