@@ -12,17 +12,18 @@
   },
   "command": {
     "label": "Partager la session",
-    "description": "Exporter des tours choisis avec titre personnalisé ou importer un ZIP de session"
+    "description": "Exporter des tours choisis avec titre personnalisé ou importer un ZIP de session",
+    "optionExport": "Exporter le journal de session",
+    "optionExportDetail": "Sélectionner les tours, modifier le titre et exporter un ZIP natif",
+    "optionImport": "Importer un journal de session",
+    "optionImportDetail": "Importer un ZIP ou JSONL natif DSH dans un espace de travail"
   },
   "menu": {
-    "exportSession": "Exporter / Partager la session",
+    "exportLog": "Exporter le journal de session",
     "importSession": "Importer un journal de session"
   },
-  "sidebar": {
-    "importTooltip": "Importer un journal de session (.zip)"
-  },
   "export": {
-    "title": "Télécharger le journal de session",
+    "title": "Exporter le journal de session",
     "description": "Sélectionnez les tours à inclure et modifiez le titre avant d'exporter une archive ZIP DSH native.",
     "loading": "Chargement des tours…",
     "loadFailed": "Impossible de lire le journal : {message}",
@@ -54,12 +55,12 @@
     "noTurns": "Aucun tour dans cette session ; les métadonnées seront exportées.",
     "includeSubagents": "Inclure les sous-agents",
     "includeSubagentsDesc": "{count} sous-sessions trouvées ; seules celles liées aux tours sélectionnés sont incluses",
-    "rawNative": "Télécharger l'original brut",
+    "rawNative": "Exporter l'original brut",
     "submit": "Exporter le ZIP",
     "exporting": "Création du ZIP…",
-    "successTitle": "Téléchargement lancé",
-    "successDesc": "Téléchargement de {filename} ({selected} sur {total} tours).",
-    "toastStarted": "Téléchargement de {filename}"
+    "successTitle": "Export lancé",
+    "successDesc": "Export de {filename} ({selected} sur {total} tours).",
+    "toastStarted": "Export de {filename}"
   },
   "import": {
     "title": "Importer un journal de session",
@@ -81,47 +82,13 @@
     "workspaceLabel": "Espace de travail cible",
     "chooseWorkspace": "Choisir un espace de travail",
     "noWorkspaces": "Aucun espace de travail disponible. Ajoutez-en un dans la barre latérale.",
-    "openAfterImport": "Ouvrir la session après import",
-    "openAfterImportDesc": "Actualise la liste et ouvre directement la nouvelle session",
     "submit": "Importer la session",
     "progressUploading": "Envoi {percent}%…",
     "progressReading": "Validation de l'archive…",
     "progressAttachments": "Import des pièces jointes {done}/{total}…",
     "progressWriting": "Écriture de la session native {done}/{total}…",
     "progressAttaching": "Association à l'espace de travail…",
-    "doneTitle": "Session importée",
-    "doneDesc": "« {title} » ({turns} tours) a été importée dans « {workspace} ».",
-    "openSession": "Ouvrir la session",
     "toastSuccess": "Session « {title} » importée",
     "errorTooLarge": "Le fichier dépasse la taille maximale autorisée ({limit})."
-  },
-  "settings": {
-    "nav": "Partage de session",
-    "saved": "Enregistré",
-    "interceptNative": {
-      "title": "Améliorer « Télécharger le journal de session »",
-      "desc": "Ouvre le dialogue de sélection de tours et de titre lors du téléchargement ou de /export"
-    },
-    "includeSubagents": {
-      "title": "Inclure les sous-agents par défaut",
-      "desc": "Inclut les sous-sessions descendantes et leurs pièces jointes"
-    },
-    "openAfterImport": {
-      "title": "Ouvrir automatiquement après import",
-      "desc": "Actualise la barre latérale et bascule sur la session importée"
-    },
-    "titleInFilename": {
-      "title": "Inclure le titre dans le nom du ZIP",
-      "desc": "Nomme le fichier dsh-session-<titre>.zip au lieu de l'identifiant brut"
-    },
-    "quickImport": {
-      "title": "Import rapide",
-      "desc": "Accessible aussi depuis la barre latérale, le menu d'espace de travail ou /share import",
-      "button": "Importer un journal de session"
-    }
-  },
-  "errors": {
-    "load": "Impossible de charger les paramètres.",
-    "save": "Échec de l'enregistrement."
   }
 }

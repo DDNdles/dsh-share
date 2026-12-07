@@ -34,13 +34,13 @@
 </p>
 </div>
 
-**Selective session export and native session import for DeepSeek Harness (DSH).** Built directly on top of DSH's native `dsh-session-*.zip` log archive format, `dsh-share` imports shared session logs back as **first-class native sessions**—complete with conversation history, reasoning, tool calls, images, file attachments, and subagent trees, indistinguishable from sessions you started yourself—while upgrading DSH's native **Download session log** action with **turn-by-turn selection** and **custom title editing**.
+**Selective session export and native session import for DeepSeek Harness (DSH).** Built directly on top of DSH's native `dsh-session-*.zip` log archive format, `dsh-share` imports shared session logs back as **first-class native sessions**—complete with conversation history, reasoning, tool calls, images, file attachments, and subagent trees, indistinguishable from sessions you started yourself—while upgrading the session header menu to **Export Session Log** / **Import Session Log** and unifying `/export` into a single **`/share`** slash command with **turn-by-turn selection** and **custom title editing**.
 
 <p align="center">
   <img alt="Session Share UI preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
-> **Design scope & attribution**: Zero custom session event types and 100% parity with `@deepseek-ai/dsh-session-log-export`. Every imported session is validated through DSH's real `Session.create()` before persistence, uses official `sessionPersistence` / `attachments` / `workspaceRegistry` / `@deepseek-ai/dsh-client-ui-primitives`, and cleanly restores native download behavior on unload. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and [LICENSE](../../LICENSE).
+> **Design scope & attribution**: Zero custom session event types and 100% parity with `@deepseek-ai/dsh-session-log-export`. Every imported session is validated through DSH's real `Session.create()` before persistence, uses official `sessionPersistence` / `attachments` / `workspaceRegistry` / `@deepseek-ai/dsh-client-ui-primitives`, adds zero settings clutter, and cleanly restores native menus and commands on unload. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and [LICENSE](../../LICENSE).
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
@@ -51,7 +51,7 @@
 | **Turn Parsing & Surface-Safe Slicing** | `src/core/turns.ts` + `slicer.ts` + `jsonl.ts` | Segments logs by native `turn/start` boundaries with prompt/reply/tool/attachment summaries; when slicing arbitrary turn subsets, rewrites contiguous `seq`, preserves system prompt head, adapts `surfaceOp` replacement ranges, `developer/message.headerSeq`, `image/offload` targets, and user-pinned `session/title` |
 | **Cross-Platform ZIP & Attachment Mapping** | `src/core/archive.ts` + `attachments.ts` | In-memory `fflate` streaming ZIP pack/unpack that handles Windows-unsafe colon entry paths (`media/sha256:xxx.png`) cleanly, instant browser-side `.jsonl`-only preview, and full `AttachmentRef` + subagent session ID remapping |
 | **Host Export & Native Import Pipeline** | `src/host/exporter.ts` + `importer.ts` + `rpc.ts` | Authenticated `/api/dsh-share/inspect`, streaming `/api/dsh-share/export`, and NDJSON `/api/dsh-share/import` routes; persists via `ctx.attachments.saveImage/saveFile`, `Session.create()`, `sessionPersistence.create()`, `projectionCache.coldSnapshot()`, and `workspace.attachSession()` |
-| **Native UI & Entry Points** | `src/client/ExportModal.tsx` + `ImportModal.tsx` + `SettingsSection.tsx` | Enhances `sessionLogDownload.download()` for native "Download session log" & `/export`, adds sidebar import trigger, workspace/session context menus, `/share` command, and **Settings → Session Share** |
+| **Native UI & Unified `/share` Command** | `src/client/ExportModal.tsx` + `ImportModal.tsx` + `index.tsx` | Enhances `sessionLogDownload.download()` as "Export Session Log", aligns export/import menu icons and copy, and merges `/export` into a unified `/share` command popup with zero settings clutter |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -67,7 +67,7 @@
 
 ### Installation
 
-Download `dsh-share-0.1.0.tgz` from [Releases](https://github.com/DDNdles/dsh-share/releases) or build from source:
+Download `dsh-share-0.1.1.tgz` from [Releases](https://github.com/DDNdles/dsh-share/releases) or build from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-share.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **CLI / Web profile:**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.1.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -89,7 +89,7 @@ node scripts/verify-profile.mjs --profile web
 Install via **Settings → Plugins → Install from file**, or using the bundled CLI while Desktop is closed:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-share-0.1.0.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-share-0.1.1.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -99,12 +99,12 @@ node scripts/verify-profile.mjs --profile desktop
 
 | Surface / Capability | Location | Highlights |
 | --- | --- | --- |
-| **Upgraded "Download session log"** | Session header `...` menu & `/export` | Intercepts `sessionLogDownload.download` to open turn-selection + title-editing modal, with 1-click fallback to raw original ZIP |
+| **Upgraded "Export Session Log"** | Session header `...` menu & sidebar session menu | Upgrades menu copy & icon to **Export Session Log**, opening the turn-selection + title-editing modal with 1-click fallback to raw original ZIP |
 | **Turn-by-Turn & Count Selection** | Export & Import modals | All / First N / Last N / Custom checkboxes, `1-3, 5` range syntax, Shift-click range selection, invert, per-turn tool/image/compaction badges |
 | **Custom Title Editing** | Export & Import modals | Writes a user-pinned `session/title` (`source: { kind: "user" }`) so imported sessions display the chosen title natively |
-| **First-Class Native Import** | Sidebar button, workspace & header menus | Unpacks `dsh-session-*.zip` or `.jsonl`, validates with `Session.create()`, stores attachments, attaches to chosen workspace, refreshes sidebar & opens immediately |
+| **First-Class Native Import** | Session header `...` & workspace menus | Unpacks `dsh-session-*.zip` or `.jsonl`, validates with `Session.create()`, stores attachments, attaches to chosen workspace, refreshes sidebar & opens immediately |
 | **Subagent & Media Restoration** | `media/*` · `files/*` · `subagents/*` | Restores images/files into `ctx.attachments`, mints fresh non-colliding session IDs, remaps parent-child links in topological order |
-| **Native Settings & `/share`** | Settings → Session Share | Built with `@deepseek-ai/dsh-client-ui-primitives`: toggle native download interception, default subagents, auto-open after import, and title-in-filename |
+| **Unified `/share` Command** | `/` command palette | Merges native `/export` into `/share` with a native Export / Import quick selector (plus `/share export` and `/share import`) |
 
 <img alt="04" src="../assets/route-04.svg" width="100%" />
 
@@ -123,8 +123,8 @@ node scripts/verify-profile.mjs --profile desktop
 dsh-share/
 ├── src/
 │   ├── core/                     # Pure engine: JSONL parser/serializer, turn segmenter, surface-safe slicer, attachment mapper, ZIP archive
-│   ├── host/                     # Cordis host plugin, selective streaming exporter, native importer, Typert RPC, settings, /share command
-│   └── client/                   # Export/Import modals, native download hook, sidebar/context menus, and native Settings page
+│   ├── host/                     # Cordis host plugin, selective streaming exporter, native importer, Typert RPC, /share command
+│   └── client/                   # Export/Import modals, native menu & icon enhancements, and unified /share command palette
 ├── locale/                       # 8 DSH UI locales (zh / en / ja / de / es / fr / pt / ru)
 ├── docs/                         # Plugin detail pages & vector previews (DETAIL*.md, preview*.svg)
 ├── scripts/                      # build / verify / verify-profile

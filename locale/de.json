@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Sitzungen teilen & importieren",
-    "description": "Native DSH-Sitzungslogs direkt importieren und den Sitzungslog-Download um Rundenauswahl und benutzerdefinierte Titel erweitern",
+    "description": "Native DSH-Sitzungslogs direkt importieren und den Sitzungslog-Export um Rundenauswahl und benutzerdefinierte Titel erweitern",
     "detail": "docs/DETAIL.md"
   },
   "common": {
@@ -12,17 +12,18 @@
   },
   "command": {
     "label": "Sitzung teilen",
-    "description": "Ausgewählte Runden mit eigenem Titel exportieren oder ein Sitzungslog-ZIP importieren"
+    "description": "Ausgewählte Runden mit eigenem Titel exportieren oder ein Sitzungslog-ZIP importieren",
+    "optionExport": "Sitzungslog exportieren",
+    "optionExportDetail": "Runden auswählen, Titel bearbeiten und natives ZIP exportieren",
+    "optionImport": "Sitzungslog importieren",
+    "optionImportDetail": "Natives DSH-ZIP oder JSONL direkt importieren"
   },
   "menu": {
-    "exportSession": "Sitzung exportieren / teilen",
+    "exportLog": "Sitzungslog exportieren",
     "importSession": "Sitzungslog importieren"
   },
-  "sidebar": {
-    "importTooltip": "Sitzungslog importieren (.zip)"
-  },
   "export": {
-    "title": "Sitzungslog herunterladen",
+    "title": "Sitzungslog exportieren",
     "description": "Wählen Sie die gewünschten Gesprächsrunden aus und passen Sie bei Bedarf den Titel für das native DSH-ZIP-Archiv an.",
     "loading": "Gesprächsrunden werden geladen…",
     "loadFailed": "Sitzungslog konnte nicht geladen werden: {message}",
@@ -54,12 +55,12 @@
     "noTurns": "Keine Runden vorhanden; Metadaten werden direkt exportiert.",
     "includeSubagents": "Subagent-Sitzungen einschließen",
     "includeSubagentsDesc": "{count} zugehörige Subagent-Sitzungen gefunden; beim Zuschneiden werden nur referenzierte eingeschlossen",
-    "rawNative": "Original-ZIP direkt laden",
+    "rawNative": "Original-ZIP direkt exportieren",
     "submit": "ZIP exportieren",
     "exporting": "ZIP wird erstellt…",
     "successTitle": "Export gestartet",
-    "successDesc": "{filename} wird heruntergeladen ({selected} von {total} Runden).",
-    "toastStarted": "Download gestartet: {filename}"
+    "successDesc": "{filename} wird exportiert ({selected} von {total} Runden).",
+    "toastStarted": "Export gestartet: {filename}"
   },
   "import": {
     "title": "Sitzungslog importieren",
@@ -81,47 +82,13 @@
     "workspaceLabel": "Ziel-Workspace",
     "chooseWorkspace": "Workspace auswählen",
     "noWorkspaces": "Kein Workspace registriert. Bitte zuerst links einen Workspace hinzufügen.",
-    "openAfterImport": "Sitzung nach Import öffnen",
-    "openAfterImportDesc": "Liste aktualisieren und direkt zur importierten Sitzung wechseln",
     "submit": "Sitzung importieren",
     "progressUploading": "Hochladen {percent}%…",
     "progressReading": "Archiv wird geprüft…",
     "progressAttachments": "Anhänge speichern {done}/{total}…",
     "progressWriting": "Sitzung wird geschrieben {done}/{total}…",
     "progressAttaching": "Mit Workspace verknüpfen…",
-    "doneTitle": "Sitzung importiert",
-    "doneDesc": "„{title}“ ({turns} Runden) wurde nativ in „{workspace}“ importiert.",
-    "openSession": "Sitzung öffnen",
     "toastSuccess": "Sitzung „{title}“ importiert",
     "errorTooLarge": "Die Datei überschreitet das Limit ({limit})."
-  },
-  "settings": {
-    "nav": "Sitzung teilen",
-    "saved": "Gespeichert",
-    "interceptNative": {
-      "title": "Nativen Sitzungslog-Download erweitern",
-      "desc": "Zeigt bei „Sitzungslog herunterladen“ oder /export den Dialog für Rundenauswahl und Titelbearbeitung"
-    },
-    "includeSubagents": {
-      "title": "Subagents standardmäßig einschließen",
-      "desc": "Verknüpfte Subagent-Logs und Anhänge beim Export mitverpacken"
-    },
-    "openAfterImport": {
-      "title": "Importierte Sitzung automatisch öffnen",
-      "desc": "Seitenleiste aktualisieren und direkt zur neuen Sitzung springen"
-    },
-    "titleInFilename": {
-      "title": "Sitzungstitel im ZIP-Dateinamen verwenden",
-      "desc": "Speichert als dsh-session-<Titel>.zip statt nur mit der Session-ID"
-    },
-    "quickImport": {
-      "title": "Schnellimport",
-      "desc": "Auch jederzeit über die Seitenleiste, das Workspace-Menü oder /share import erreichbar",
-      "button": "Sitzungslog importieren"
-    }
-  },
-  "errors": {
-    "load": "Einstellungen konnten nicht geladen werden.",
-    "save": "Einstellungen konnten nicht gespeichert werden."
   }
 }

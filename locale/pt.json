@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Compartilhar e importar sessões",
-    "description": "Importe logs nativos de sessão do DSH como sessões nativas e aprimore o download com seleção de turnos e título editável",
+    "description": "Importe logs nativos de sessão do DSH como sessões nativas e aprimore a exportação com seleção de turnos e título editável",
     "detail": "docs/DETAIL.md"
   },
   "common": {
@@ -12,17 +12,18 @@
   },
   "command": {
     "label": "Compartilhar sessão",
-    "description": "Exportar turnos selecionados com título personalizado ou importar um ZIP de sessão"
+    "description": "Exportar turnos selecionados com título personalizado ou importar um ZIP de sessão",
+    "optionExport": "Exportar log de sessão",
+    "optionExportDetail": "Selecionar turnos, editar título e exportar ZIP nativo",
+    "optionImport": "Importar log de sessão",
+    "optionImportDetail": "Importar ZIP ou JSONL nativo do DSH para um workspace"
   },
   "menu": {
-    "exportSession": "Exportar / Compartilhar sessão",
+    "exportLog": "Exportar log de sessão",
     "importSession": "Importar log de sessão"
   },
-  "sidebar": {
-    "importTooltip": "Importar log de sessão (.zip)"
-  },
   "export": {
-    "title": "Baixar log de sessão",
+    "title": "Exportar log de sessão",
     "description": "Escolha quais turnos incluir e personalize o título antes de gerar o ZIP nativo do DSH.",
     "loading": "Carregando turnos da sessão…",
     "loadFailed": "Falha ao ler log da sessão: {message}",
@@ -54,12 +55,12 @@
     "noTurns": "Nenhum turno nesta sessão; apenas metadados serão exportados.",
     "includeSubagents": "Incluir subagentes",
     "includeSubagentsDesc": "{count} subsessões encontradas; ao filtrar turnos apenas as referenciadas são incluídas",
-    "rawNative": "Baixar original completo",
+    "rawNative": "Exportar original completo",
     "submit": "Exportar ZIP",
     "exporting": "Empacotando ZIP…",
-    "successTitle": "Download iniciado",
-    "successDesc": "Baixando {filename} ({selected} de {total} turnos).",
-    "toastStarted": "Baixando {filename}"
+    "successTitle": "Exportação iniciada",
+    "successDesc": "Exportando {filename} ({selected} de {total} turnos).",
+    "toastStarted": "Exportando {filename}"
   },
   "import": {
     "title": "Importar log de sessão",
@@ -81,47 +82,13 @@
     "workspaceLabel": "Workspace de destino",
     "chooseWorkspace": "Escolher workspace",
     "noWorkspaces": "Nenhum workspace disponível. Adicione um na barra lateral primeiro.",
-    "openAfterImport": "Abrir sessão após importar",
-    "openAfterImportDesc": "Atualiza a barra lateral e abre a nova sessão automaticamente",
     "submit": "Importar sessão",
     "progressUploading": "Enviando {percent}%…",
     "progressReading": "Validando arquivo…",
     "progressAttachments": "Salvando anexos {done}/{total}…",
     "progressWriting": "Gravando sessão nativa {done}/{total}…",
     "progressAttaching": "Vinculando ao workspace…",
-    "doneTitle": "Sessão importada",
-    "doneDesc": "\"{title}\" ({turns} turnos) importada nativamente em \"{workspace}\".",
-    "openSession": "Abrir sessão",
     "toastSuccess": "Sessão \"{title}\" importada",
     "errorTooLarge": "O arquivo excede o tamanho máximo permitido ({limit})."
-  },
-  "settings": {
-    "nav": "Compartilhar sessão",
-    "saved": "Salvo",
-    "interceptNative": {
-      "title": "Aprimorar «Baixar log de sessão» nativo",
-      "desc": "Abre o diálogo de seleção de turnos e edição de título ao baixar ou usar /export"
-    },
-    "includeSubagents": {
-      "title": "Incluir subagentes por padrão",
-      "desc": "Empacota subsessões descendentes e anexos na exportação"
-    },
-    "openAfterImport": {
-      "title": "Abrir sessão automaticamente após importar",
-      "desc": "Atualiza a lista e abre a sessão recém-importada"
-    },
-    "titleInFilename": {
-      "title": "Incluir título no nome do ZIP",
-      "desc": "Salva como dsh-session-<título>.zip em vez do ID bruto"
-    },
-    "quickImport": {
-      "title": "Importação rápida",
-      "desc": "Também disponível pela barra lateral, menu do workspace ou /share import",
-      "button": "Importar log de sessão"
-    }
-  },
-  "errors": {
-    "load": "Não foi possível carregar as configurações.",
-    "save": "Falha ao salvar configurações."
   }
 }

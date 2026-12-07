@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/hero-en-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/hero-en.svg" />
@@ -39,7 +39,7 @@ cd dsh-share
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-share-0.1.1.tgz
 ```
 
 Полная документация доступна в [English README](README.en.md) и [中文 README](../../README.md).

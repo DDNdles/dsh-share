@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Compartir e importar sesiones",
-    "description": "Importa registros nativos de sesiones de DSH como sesiones propias y mejora la descarga con selección por turnos y título editable",
+    "description": "Importa registros nativos de sesiones de DSH como sesiones propias y mejora la exportación con selección por turnos y título editable",
     "detail": "docs/DETAIL.md"
   },
   "common": {
@@ -12,17 +12,18 @@
   },
   "command": {
     "label": "Compartir sesión",
-    "description": "Exporta turnos seleccionados con título personalizado o importa un ZIP de sesión"
+    "description": "Exporta turnos seleccionados con título personalizado o importa un ZIP de sesión",
+    "optionExport": "Exportar registro de sesión",
+    "optionExportDetail": "Elige turnos, edita el título y exporta un ZIP nativo",
+    "optionImport": "Importar registro de sesión",
+    "optionImportDetail": "Importa un ZIP o JSONL nativo de DSH en un espacio de trabajo"
   },
   "menu": {
-    "exportSession": "Exportar / Compartir sesión",
+    "exportLog": "Exportar registro de sesión",
     "importSession": "Importar registro de sesión"
   },
-  "sidebar": {
-    "importTooltip": "Importar registro de sesión (.zip)"
-  },
   "export": {
-    "title": "Descargar registro de sesión",
+    "title": "Exportar registro de sesión",
     "description": "Selecciona los turnos a exportar y edita el título antes de generar el archivo ZIP nativo de DSH.",
     "loading": "Cargando turnos de la sesión…",
     "loadFailed": "No se pudo leer el registro de sesión: {message}",
@@ -54,12 +55,12 @@
     "noTurns": "No hay turnos aún; se exportarán los metadatos.",
     "includeSubagents": "Incluir subagentes",
     "includeSubagentsDesc": "{count} subsesiones detectadas; al recortar solo se incluyen las referenciadas",
-    "rawNative": "Descargar original completo",
+    "rawNative": "Exportar original completo",
     "submit": "Exportar ZIP",
     "exporting": "Empaquetando ZIP…",
-    "successTitle": "Descarga iniciada",
-    "successDesc": "Descargando {filename} ({selected} de {total} turnos).",
-    "toastStarted": "Descargando {filename}"
+    "successTitle": "Exportación iniciada",
+    "successDesc": "Exportando {filename} ({selected} de {total} turnos).",
+    "toastStarted": "Exportando {filename}"
   },
   "import": {
     "title": "Importar registro de sesión",
@@ -81,47 +82,13 @@
     "workspaceLabel": "Espacio de trabajo destino",
     "chooseWorkspace": "Elegir espacio de trabajo",
     "noWorkspaces": "No hay espacios de trabajo disponibles. Añade uno en la barra lateral primero.",
-    "openAfterImport": "Abrir sesión tras importar",
-    "openAfterImportDesc": "Actualiza la barra lateral y abre automáticamente la nueva sesión",
     "submit": "Importar sesión",
     "progressUploading": "Subiendo {percent}%…",
     "progressReading": "Validando archivo…",
     "progressAttachments": "Guardando adjuntos {done}/{total}…",
     "progressWriting": "Escribiendo sesión nativa {done}/{total}…",
     "progressAttaching": "Vinculando al espacio de trabajo…",
-    "doneTitle": "Sesión importada",
-    "doneDesc": "Se importó \"{title}\" ({turns} turnos) en \"{workspace}\".",
-    "openSession": "Abrir sesión",
     "toastSuccess": "Sesión \"{title}\" importada",
     "errorTooLarge": "El archivo supera el límite permitido ({limit})."
-  },
-  "settings": {
-    "nav": "Compartir sesión",
-    "saved": "Guardado",
-    "interceptNative": {
-      "title": "Mejorar «Descargar registro de sesión» nativo",
-      "desc": "Abre el diálogo de selección de turnos y edición de título al descargar o usar /export"
-    },
-    "includeSubagents": {
-      "title": "Incluir subagentes por defecto",
-      "desc": "Empaqueta también las subsesiones descendientes y sus adjuntos"
-    },
-    "openAfterImport": {
-      "title": "Abrir sesión automáticamente tras importar",
-      "desc": "Actualiza la lista y abre directamente la sesión importada"
-    },
-    "titleInFilename": {
-      "title": "Incluir título en el nombre del ZIP",
-      "desc": "Usa dsh-session-<título>.zip en lugar del identificador de sesión"
-    },
-    "quickImport": {
-      "title": "Importación rápida",
-      "desc": "También disponible desde la barra lateral, el menú del espacio de trabajo o /share import",
-      "button": "Importar registro de sesión"
-    }
-  },
-  "errors": {
-    "load": "No se pudo cargar la configuración.",
-    "save": "No se pudo guardar la configuración."
   }
 }

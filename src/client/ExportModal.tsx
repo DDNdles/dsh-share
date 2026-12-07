@@ -3,9 +3,9 @@ import {
   Button,
   Checkbox,
   IconCheckCircleOutlineRegular,
-  IconDownloadOutlineRegular,
   IconEditOutlineRegular,
   IconPaperclipOutlineRegular,
+  IconUploadOutlineRegular,
   IconWarningOutlineRegular,
   Input,
   Modal,
@@ -316,7 +316,7 @@ export function ExportModal({
               <Button
                 variant="primary"
                 disabled={!canExport}
-                icon={<IconDownloadOutlineRegular size={15} />}
+                icon={<IconUploadOutlineRegular size={15} />}
                 onClick={() => void handleExport()}
               >
                 {exporting ? t('export.exporting') : t('export.submit')}

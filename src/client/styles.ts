@@ -3,35 +3,6 @@
  * All colors, borders, and radii resolve through `--dsw-*` tokens for seamless light/dark support.
  */
 export const SHARE_CSS = `
-/* Sidebar import icon trigger (mirrors official dsh-deepseek-chat-import sidebar.session.action) */
-.dshs-sidebar-trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: none;
-  border-radius: var(--dsw-radius-md, 8px);
-  background: transparent;
-  color: var(--dsw-alias-label-secondary);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.dshs-sidebar-trigger.dshs-wide {
-  width: 28px;
-  height: 28px;
-}
-
-@media (hover: hover) {
-  .dshs-sidebar-trigger:hover {
-    background: var(--dsw-alias-interactive-bg-hover);
-    color: var(--dsw-alias-label-primary);
-  }
-}
-
 /* Modal sizing override */
 .dshs-modal {
   width: min(580px, calc(100vw - 32px));
@@ -450,66 +421,7 @@ export const SHARE_CSS = `
   color: var(--dsw-alias-label-primary);
 }
 
-/* Native Settings Section (aligned with dsh-toolsearch / General Settings) */
-.dshs-settings {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding-bottom: 24px;
-  color: var(--dsw-alias-label-primary);
-  font-size: 14px;
-  line-height: 22px;
-  box-sizing: border-box;
-}
-
-.dshs-settings *,
-.dshs-settings *::before,
-.dshs-settings *::after {
-  box-sizing: border-box;
-}
-
-.dshs-settings-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px 0;
-  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
-}
-
-.dshs-settings-row-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-}
-
-.dshs-settings-row-title {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 22px;
-  color: var(--dsw-alias-label-primary);
-}
-
-.dshs-settings-row-desc {
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--dsw-alias-label-tertiary);
-}
-
-.dshs-settings-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: var(--dsw-radius-md, 10px);
-  background: var(--dsw-alias-bg-module-platform);
-}
-
-.dshs-settings-toast-wrap {
+.dshs-toast-wrap {
   position: fixed;
   right: 20px;
   bottom: 20px;

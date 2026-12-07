@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import {
   IconDownloadOutlineRegular,
-  IconShareOutlineMedium,
   IconShareOutlineRegular,
-  IconUploadOutlineMedium,
   IconUploadOutlineRegular,
   Toast,
-  Tooltip,
 } from '@deepseek-ai/dsh-client-ui-primitives';
 import de from '../../locale/de.json' with { type: 'json' };
 import en from '../../locale/en.json' with { type: 'json' };
@@ -21,7 +18,6 @@ import { ExportModal } from './ExportModal.js';
 import { ImportModal } from './ImportModal.js';
 import { flattenDictionary } from './locale.js';
 import { rpc } from './rpc.js';
-import { SettingsSectionWrapper } from './SettingsSectionWrapper.js';
 import { ShareUiStore } from './store.js';
 import { SHARE_CSS } from './styles.js';
 
@@ -30,6 +26,10 @@ export { RemoteCallError, rpc } from './rpc.js';
 const NS = 'dsh-share';
 const PLUGIN_ID = 'dsh-share';
 const COMMAND_NAME = 'share';
+const NATIVE_EXPORT_COMMAND = 'export';
+const NATIVE_DOWNLOAD_NS = 'session-log-download';
+const NATIVE_DOWNLOAD_MENU_KEY = 'menu.download';
+const NATIVE_DOWNLOAD_ICON_KEY = 'session-log-download.download';
 const ICON_EXPORT_KEY = 'dsh-share.export';
 const ICON_IMPORT_KEY = 'dsh-share.import';
 
@@ -39,21 +39,39 @@ export function ShareIcon({ size }: { size?: number }) {
   return <IconShareOutlineRegular size={size ?? 14} />;
 }
 
-function matchesCommandLabel(label: string, query: string): boolean {
+const SHARE_SEARCH_ALIASES = ['share', 'export', 'download', 'import', '导出', '下载', '导入', '分享'];
+
+function matchesCommandQuery(label: string, query: string): boolean {
   const needle = query.trim().toLowerCase();
   if (!needle) return false;
-  const haystack = label.toLowerCase();
-  if (haystack.includes(needle)) return true;
-  let at = 0;
-  for (const ch of needle) {
-    const found = haystack.indexOf(ch, at);
-    if (found < 0) return false;
-    at = found + 1;
+  const haystacks = [label.toLowerCase(), ...SHARE_SEARCH_ALIASES];
+  for (const haystack of haystacks) {
+    if (haystack.includes(needle)) return true;
+    let at = 0;
+    let matched = true;
+    for (const ch of needle) {
+      const found = haystack.indexOf(ch, at);
+      if (found < 0) {
+        matched = false;
+        break;
+      }
+      at = found + 1;
+    }
+    if (matched) return true;
   }
-  return true;
+  return false;
 }
 
-function registerCommandFace(ctx: any, t: Translator): void {
+/**
+ * Unify DSH's built-in `/export` ("下载日志") and `/share` ("会话分享") into a single `/share`
+ * command entry in the `/` palette, and attach a native 2-option popup (Export / Import) for bare `/share`.
+ */
+function registerCommandFace(
+  ctx: any,
+  t: Translator,
+  store: ShareUiStore,
+  getRawFallback: () => ((sessionId: string) => Promise<void>) | undefined,
+): void {
   if (typeof ctx?.inject !== 'function') return;
   ctx.inject(['commandUi'], (scope: any) => {
     const commandUi = scope?.commandUi ?? scope?.get?.('commandUi');
@@ -75,25 +93,31 @@ function registerCommandFace(ctx: any, t: Translator): void {
       const rows = await original.call(this, session, req);
       if (disposed || !Array.isArray(rows)) return rows;
 
+      // Merge native `/export` into `/share` by removing the duplicate `export` candidate row.
       let matched = false;
-      const next = rows.map((row: any) => {
-        if (row?.name !== COMMAND_NAME) return row;
-        matched = true;
-        return decorate(row);
-      });
-      if (matched) return next;
+      const filtered: any[] = [];
+      for (const row of rows) {
+        if (row?.name === NATIVE_EXPORT_COMMAND) continue;
+        if (row?.name === COMMAND_NAME) {
+          matched = true;
+          filtered.push(decorate(row));
+        } else {
+          filtered.push(row);
+        }
+      }
+      if (matched) return filtered;
 
       const query = typeof req?.query === 'string' ? req.query : '';
       const label = t('command.label');
-      if (!query || !matchesCommandLabel(label, query)) return next;
+      if (!query || !matchesCommandQuery(label, query)) return filtered;
 
       const sessionId = typeof session?.sessionId === 'string' ? session.sessionId : '';
       const descriptor = sessionId ? this?.directory?.resolve?.(sessionId, COMMAND_NAME) : undefined;
-      if (!descriptor) return next;
-      if (req?.position !== 'leading' && descriptor.input !== undefined) return next;
+      if (!descriptor) return filtered;
+      if (req?.position !== 'leading' && descriptor.input !== undefined) return filtered;
 
       return [
-        ...next,
+        ...filtered,
         decorate({
           name: descriptor.name,
           description: descriptor.description,
@@ -112,16 +136,57 @@ function registerCommandFace(ctx: any, t: Translator): void {
           else delete commandUi.candidates;
         }
       };
-    });
+    }, 'dsh-share: unified /share command palette');
+
+    if (typeof commandUi.decorate === 'function') {
+      scope.effect(
+        () =>
+          commandUi.decorate({
+            name: COMMAND_NAME,
+            available: () => true,
+            ui: {
+              kind: 'popupSelect',
+              options: async () => [
+                {
+                  id: 'export',
+                  label: t('command.optionExport'),
+                  detail: t('command.optionExportDetail'),
+                },
+                {
+                  id: 'import',
+                  label: t('command.optionImport'),
+                  detail: t('command.optionImportDetail'),
+                },
+              ],
+              onSelect: (option: { id: string }, session: { sessionId?: string }) => {
+                if (option.id === 'import') {
+                  store.openImport();
+                } else if (option.id === 'export' && session?.sessionId) {
+                  const raw = getRawFallback();
+                  store.openExport(
+                    session.sessionId,
+                    raw ? () => raw(session.sessionId!) : undefined,
+                  );
+                }
+              },
+            },
+          }),
+        'dsh-share: /share bare popup',
+      );
+    }
   });
 }
 
 /**
  * Intercept DSH's native `sessionLogDownload.download(sessionId)` controller method so clicking
- * the official "下载 Session 日志" menu item (or running `/export`) opens our turn-selection &
- * title-editing export dialog. Cleanly restores the original method on plugin disposal.
+ * the session header "导出 Session 日志" menu item (or manually running `/export`) opens our
+ * turn-selection & title-editing export dialog. Cleanly restores the original method on disposal.
  */
-function hookNativeSessionLogDownload(ctx: any, store: ShareUiStore): void {
+function hookNativeSessionLogDownload(
+  ctx: any,
+  store: ShareUiStore,
+  setRawFallback: (fn: ((sessionId: string) => Promise<void>) | undefined) => void,
+): void {
   if (typeof ctx?.inject !== 'function') return;
   ctx.inject(['sessionLogDownload'], (scope: any) => {
     const controller = scope?.sessionLogDownload ?? scope?.get?.('sessionLogDownload');
@@ -134,8 +199,9 @@ function hookNativeSessionLogDownload(ctx: any, store: ShareUiStore): void {
     if (typeof original !== 'function') return;
 
     let disposed = false;
+    const rawBound = (sessionId: string) => original.call(controller, sessionId);
     const wrapped = function (this: any, sessionId: string): Promise<void> {
-      if (disposed || !store.getSnapshot().settings.interceptNativeDownload) {
+      if (disposed) {
         return original.call(this, sessionId);
       }
       store.openExport(sessionId, () => original.call(this, sessionId));
@@ -144,8 +210,10 @@ function hookNativeSessionLogDownload(ctx: any, store: ShareUiStore): void {
 
     scope.effect(() => {
       controller.download = wrapped;
+      setRawFallback(rawBound);
       return () => {
         disposed = true;
+        setRawFallback(undefined);
         const currentDesc = Object.getOwnPropertyDescriptor(controller, 'download');
         if (currentDesc?.value === wrapped) {
           if (ownDesc) Object.defineProperty(controller, 'download', ownDesc);
@@ -154,6 +222,40 @@ function hookNativeSessionLogDownload(ctx: any, store: ShareUiStore): void {
       };
     }, 'dsh-share: native sessionLogDownload enhancement');
   });
+}
+
+/**
+ * Refine DSH's native `sessionHeader` menu label from "下载 Session 日志" to "导出 Session 日志"
+ * across all 8 locales while `dsh-share` is active, and restore cleanly on plugin disposal.
+ */
+function hookNativeExportMenuLabel(ctx: any): void {
+  const locale = ctx?.locale ?? ctx?.get?.('locale');
+  if (!locale) return;
+
+  const ownDesc = Object.getOwnPropertyDescriptor(locale, 'translate');
+  const proto = Object.getPrototypeOf(locale);
+  const original = ownDesc ? ownDesc.value : proto?.translate ?? locale.translate;
+  if (typeof original !== 'function') return;
+
+  let disposed = false;
+  const wrapped = function (this: any, ns: string, key: string, params?: Record<string, unknown>) {
+    if (!disposed && ns === NATIVE_DOWNLOAD_NS && key === NATIVE_DOWNLOAD_MENU_KEY) {
+      return original.call(this, NS, 'menu.exportLog', params);
+    }
+    return original.call(this, ns, key, params);
+  };
+
+  ctx.effect(() => {
+    locale.translate = wrapped;
+    return () => {
+      disposed = true;
+      const currentDesc = Object.getOwnPropertyDescriptor(locale, 'translate');
+      if (currentDesc?.value === wrapped) {
+        if (ownDesc) Object.defineProperty(locale, 'translate', ownDesc);
+        else delete locale.translate;
+      }
+    };
+  }, 'dsh-share: export menu label localization');
 }
 
 /** Root overlay hosting the selective export modal, native import modal, and toast notices. */
@@ -188,7 +290,6 @@ function ShareOverlayHost(props: {
           key={snap.importRequest.workspaceId ?? 'default'}
           ctx={ctx}
           initialWorkspaceId={snap.importRequest.workspaceId}
-          settings={snap.settings}
           limits={snap.limits}
           t={t}
           useWorkspaces={useWorkspaces}
@@ -199,7 +300,7 @@ function ShareOverlayHost(props: {
         />
       )}
       {snap.toast && (
-        <div className="dshs-settings-toast-wrap">
+        <div className="dshs-toast-wrap">
           <Toast
             key={snap.toast.id}
             text={snap.toast.text}
@@ -208,31 +309,6 @@ function ShareOverlayHost(props: {
           />
         </div>
       )}
-    </>
-  );
-}
-
-/** Native sidebar action button placed right alongside "New Session" (mirrors official chat-import). */
-function SidebarImportAction(props: {
-  wide?: boolean;
-  children?: React.ReactNode;
-  store: ShareUiStore;
-  t: Translator;
-}) {
-  const { wide, children, store, t } = props;
-  return (
-    <>
-      {children}
-      <Tooltip label={t('sidebar.importTooltip')} delayMs={450} side={wide ? 'bottom' : 'right'}>
-        <button
-          type="button"
-          className={`dshs-sidebar-trigger${wide ? ' dshs-wide' : ''}`}
-          aria-label={t('sidebar.importTooltip')}
-          onClick={() => store.openImport()}
-        >
-          {wide ? <IconUploadOutlineMedium size={14} /> : <IconUploadOutlineRegular size={18} />}
-        </button>
-      </Tooltip>
     </>
   );
 }
@@ -254,14 +330,15 @@ export function apply(ctx: any) {
   );
   const t = ctx.locale.bind(NS);
   const store = new ShareUiStore();
+  let rawDownloadFallback: ((sessionId: string) => Promise<void>) | undefined;
 
-  // Sync persisted settings from host as soon as connection is live.
+  // Sync limits & settings from host as soon as connection is live.
   void rpc<{ settings: ShareSettings; limits: ShareLimits }>(ctx, 'getSettings')
     .then((res) => {
       if (res?.settings) store.setSettings(res.settings, res.limits ?? null);
     })
     .catch(() => {
-      // Keep defaults until settings panel or next call succeeds.
+      // Keep defaults when host RPC is not ready yet.
     });
 
   // Inject scoped stylesheet.
@@ -273,17 +350,26 @@ export function apply(ctx: any) {
     return () => style.remove();
   });
 
-  // 1) Enhance DSH's native "下载 Session 日志" (and `/export`) with turn selection + title editor.
-  hookNativeSessionLogDownload(ctx, store);
+  // 1) Enhance DSH's native session log export with turn selection + title editor.
+  hookNativeSessionLogDownload(ctx, store, (fn) => {
+    rawDownloadFallback = fn;
+  });
+  hookNativeExportMenuLabel(ctx);
 
-  // 2) Register context menu icons.
+  // 2) Register context menu icons: Export = arrow out (upload), Import = arrow in (download).
+  //    Also shadow DSH's native `session-log-download.download` icon with priority -10 so both
+  //    rows in the sessionHeader `...` menu use the consistent export/import icon direction.
   ctx.effect(() =>
     ctx.slots.inject('contextMenu.icon', function* () {
+      yield ctx.slots.register(
+        { name: 'contextMenu.icon', key: NATIVE_DOWNLOAD_ICON_KEY, priority: -10 },
+        () => <IconUploadOutlineRegular size={16} />,
+      );
       yield ctx.slots.register({ name: 'contextMenu.icon', key: ICON_EXPORT_KEY }, () => (
-        <IconDownloadOutlineRegular size={16} />
+        <IconUploadOutlineRegular size={16} />
       ));
       yield ctx.slots.register({ name: 'contextMenu.icon', key: ICON_IMPORT_KEY }, () => (
-        <IconUploadOutlineRegular size={16} />
+        <IconDownloadOutlineRegular size={16} />
       ));
     }),
   );
@@ -294,7 +380,7 @@ export function apply(ctx: any) {
       const menus = scope?.contextMenus ?? scope?.get?.('contextMenus');
       if (!menus || typeof menus.register !== 'function') return;
 
-      // Top-right `...` menu of an open session (right after native "下载 Session 日志").
+      // Top-right `...` menu of an open session (right after "导出 Session 日志").
       scope.effect(
         () =>
           menus.register({
@@ -327,9 +413,13 @@ export function apply(ctx: any) {
                 ? [
                   {
                     id: 'export-session',
-                    label: t('menu.exportSession'),
+                    label: t('menu.exportLog'),
                     icon: { key: ICON_EXPORT_KEY },
-                    run: () => store.openExport(sessionId),
+                    run: () =>
+                      store.openExport(
+                        sessionId,
+                        rawDownloadFallback ? () => rawDownloadFallback!(sessionId) : undefined,
+                      ),
                   },
                 ]
                 : [],
@@ -362,22 +452,7 @@ export function apply(ctx: any) {
     });
   }
 
-  // 4) Sidebar action button beside "New Session" for 1-click import.
-  ctx.effect(() =>
-    ctx.slots.inject('sidebar.session.action', () =>
-      ctx.slots.register(
-        {
-          name: 'sidebar.session.action',
-          id: 'dsh-share-import',
-          locale: NS,
-          inject: () => ({ store, t }),
-        },
-        SidebarImportAction,
-      ),
-    ),
-  );
-
-  // 5) Root overlay for ExportModal, ImportModal, and Toasts.
+  // 4) Root overlay for ExportModal, ImportModal, and Toasts.
   ctx.effect(() =>
     ctx.slots.inject('shell.overlay', () =>
       ctx.slots.register(
@@ -392,37 +467,7 @@ export function apply(ctx: any) {
     ),
   );
 
-  // 6) Native Settings -> 会话分享 page.
-  ctx.effect(() =>
-    ctx.slots.inject('settings.section', () =>
-      ctx.slots.register(
-        {
-          name: 'settings.section',
-          id: PLUGIN_ID,
-          order: 28,
-          label: () => t('settings.nav'),
-          locale: NS,
-          inject: () => ({ ctx, store, t }),
-        },
-        SettingsSectionWrapper,
-      ),
-    ),
-  );
-
-  ctx.effect(() =>
-    ctx.slots.inject('settings.section.icon', () =>
-      ctx.slots.register(
-        {
-          name: 'settings.section.icon',
-          id: PLUGIN_ID,
-          locale: NS,
-        },
-        ({ size }: any) => <IconShareOutlineMedium size={size ?? 16} />,
-      ),
-    ),
-  );
-
-  // 7) `/share` slash command dispatch (`export` / `import`).
+  // 5) `/share` slash command dispatch (`export` / `import`) + unified palette face.
   if (typeof ctx.on === 'function') {
     ctx.on('command/executed', (sessionId: string, commandName: string, result: any) => {
       if (commandName !== COMMAND_NAME || result?.kind !== 'success') return;
@@ -430,10 +475,13 @@ export function apply(ctx: any) {
       if (text.includes('import dialog')) {
         store.openImport();
       } else if (text.includes('export dialog') && sessionId) {
-        store.openExport(sessionId);
+        store.openExport(
+          sessionId,
+          rawDownloadFallback ? () => rawDownloadFallback!(sessionId) : undefined,
+        );
       }
     });
   }
 
-  registerCommandFace(ctx, t);
+  registerCommandFace(ctx, t, store, () => rawDownloadFallback);
 }

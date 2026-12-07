@@ -12,7 +12,7 @@
   <rect width="640" height="300" rx="14" fill="#F5F6FC"/>
   <!-- Left Panel: Selective Export Modal -->
   <rect x="20" y="20" width="286" height="260" rx="12" fill="#FFFFFF" stroke="#E4E8F5"/>
-  <text x="34" y="42" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">下载 Session 日志 · 选择轮次与改标题</text>
+  <text x="34" y="42" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">导出 Session 日志 · 选择轮次与改标题</text>
   <!-- Title editor box -->
   <rect x="34" y="52" width="258" height="28" rx="7" fill="#F8FAFF" stroke="#3B82F6" stroke-width="1.2"/>
   <text x="44" y="70" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1E293B">PDF 审阅与交付示例（精选）</text>
@@ -62,7 +62,7 @@
   <!-- Mini sidebar inside right panel -->
   <rect x="334" y="60" width="84" height="208" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
   <rect x="342" y="70" width="68" height="20" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
-  <text x="376" y="83" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="8.5" font-weight="600" fill="#1D4ED8">+ 导入 ZIP</text>
+  <text x="376" y="83" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="8.5" font-weight="600" fill="#1D4ED8">/share 导入</text>
   <rect x="342" y="98" width="68" height="22" rx="5" fill="#E0E7FF"/>
   <text x="348" y="112" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="8.5" font-weight="600" fill="#1E3A8A">PDF 审阅…</text>
   <rect x="342" y="126" width="68" height="16" rx="4" fill="#FFFFFF"/>

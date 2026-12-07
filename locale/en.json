@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Session Share & Import",
-    "description": "Import native DSH session logs back as first-class sessions and upgrade Download Session Log with turn-by-turn selection and custom titles",
+    "description": "Import native DSH session logs back as first-class sessions and upgrade Export Session Log with turn-by-turn selection and custom titles",
     "detail": "docs/DETAIL.md"
   },
   "common": {
@@ -12,17 +12,18 @@
   },
   "command": {
     "label": "Session Share",
-    "description": "Export selected turns with a custom title, or import a shared session log ZIP"
+    "description": "Export selected turns with a custom title, or import a shared session log ZIP",
+    "optionExport": "Export Session Log",
+    "optionExportDetail": "Pick turns, edit the title, and export a native DSH ZIP",
+    "optionImport": "Import Session Log",
+    "optionImportDetail": "Import a native DSH session ZIP or JSONL into a workspace"
   },
   "menu": {
-    "exportSession": "Export / Share Session",
+    "exportLog": "Export Session Log",
     "importSession": "Import Session Log"
   },
-  "sidebar": {
-    "importTooltip": "Import session log (.zip)"
-  },
   "export": {
-    "title": "Download Session Log",
+    "title": "Export Session Log",
     "description": "Choose which turns to include and optionally customize the session title before exporting a native DSH ZIP archive.",
     "loading": "Inspecting session turns…",
     "loadFailed": "Failed to inspect session log: {message}",
@@ -54,12 +55,12 @@
     "noTurns": "This session has no turns yet; metadata will be exported as-is.",
     "includeSubagents": "Include subagent sessions",
     "includeSubagentsDesc": "{count} descendant sessions found; only subagents referenced by selected turns are included when slicing",
-    "rawNative": "Download raw original",
+    "rawNative": "Export raw original",
     "submit": "Export ZIP",
     "exporting": "Packing ZIP…",
     "successTitle": "Session export started",
-    "successDesc": "Downloading {filename} ({selected} of {total} turns).",
-    "toastStarted": "Downloading {filename}"
+    "successDesc": "Exporting {filename} ({selected} of {total} turns).",
+    "toastStarted": "Exporting {filename}"
   },
   "import": {
     "title": "Import Session Log",
@@ -81,47 +82,13 @@
     "workspaceLabel": "Target Workspace",
     "chooseWorkspace": "Choose a workspace",
     "noWorkspaces": "No workspaces registered yet. Add a workspace in the sidebar first.",
-    "openAfterImport": "Open session after import",
-    "openAfterImportDesc": "Automatically refresh the sidebar and open the imported session",
     "submit": "Import Session",
     "progressUploading": "Uploading {percent}%…",
     "progressReading": "Validating archive…",
     "progressAttachments": "Storing attachments {done}/{total}…",
     "progressWriting": "Writing native session {done}/{total}…",
     "progressAttaching": "Attaching to workspace…",
-    "doneTitle": "Session imported",
-    "doneDesc": "Imported \"{title}\" ({turns} turns) natively into workspace \"{workspace}\".",
-    "openSession": "Open Session",
     "toastSuccess": "Imported session \"{title}\"",
     "errorTooLarge": "Archive exceeds the maximum allowed size ({limit})."
-  },
-  "settings": {
-    "nav": "Session Share",
-    "saved": "Saved",
-    "interceptNative": {
-      "title": "Enhance native Download Session Log",
-      "desc": "Open the turn-selection and title-editing dialog when clicking Download Session Log or running /export"
-    },
-    "includeSubagents": {
-      "title": "Include subagent sessions by default",
-      "desc": "Bundle descendant subagent logs and their attachments when exporting"
-    },
-    "openAfterImport": {
-      "title": "Open session automatically after import",
-      "desc": "Refresh the session list and jump directly into the newly imported session"
-    },
-    "titleInFilename": {
-      "title": "Include session title in ZIP filename",
-      "desc": "Name exported files dsh-session-<title>.zip instead of using the raw session ID"
-    },
-    "quickImport": {
-      "title": "Quick Session Import",
-      "desc": "You can also import anytime from the sidebar button, workspace context menu, or /share import",
-      "button": "Import Session Log"
-    }
-  },
-  "errors": {
-    "load": "Unable to load Session Share settings.",
-    "save": "Failed to save settings."
   }
 }

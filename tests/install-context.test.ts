@@ -108,9 +108,9 @@ describe('dsh-share packed host module activation', () => {
       kind: 'success',
       text: 'Opened dsh-share import dialog.',
     });
-    const statusRes = await shareCmd.handler({ rawInput: 'status' });
-    expect(statusRes.kind).toBe('success');
-    expect(statusRes.text).toContain('dsh-share status');
+    const invalidRes = await shareCmd.handler({ rawInput: 'unknown' });
+    expect(invalidRes.kind).toBe('error');
+    expect(invalidRes.text).toContain('/share [export | import]');
 
     // Clean disposal removes routes & commands cleanly
     await fiber.dispose();

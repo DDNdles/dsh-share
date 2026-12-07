@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "会话分享与导入",
-    "description": "基于 DSH 原生 Session 日志格式实现原生会话导入，并增强「下载 Session 日志」支持按轮次/条数选择导出与自定义标题",
+    "description": "基于 DSH 原生 Session 日志格式实现原生会话导入，并将「导出 Session 日志」升级支持按轮次/条数选择导出与自定义标题",
     "detail": "docs/DETAIL.zh.md"
   },
   "common": {
@@ -12,17 +12,18 @@
   },
   "command": {
     "label": "会话分享",
-    "description": "按轮次/自定义标题导出 Session 日志，或导入共享的 Session ZIP 包"
+    "description": "按轮次/自定义标题导出 Session 日志，或导入共享的 Session ZIP 包",
+    "optionExport": "导出 Session 日志",
+    "optionExportDetail": "按轮次筛选、自定义标题并导出原生 ZIP 包",
+    "optionImport": "导入 Session 日志",
+    "optionImportDetail": "导入 DSH 原生 Session ZIP 或 JSONL 并原生显示"
   },
   "menu": {
-    "exportSession": "导出 / 分享 Session",
+    "exportLog": "导出 Session 日志",
     "importSession": "导入 Session 日志"
   },
-  "sidebar": {
-    "importTooltip": "导入 Session 日志 (.zip)"
-  },
   "export": {
-    "title": "下载 Session 日志",
+    "title": "导出 Session 日志",
     "description": "选择要导出的对话轮次并可修改导出标题，生成与 DSH 原生格式完全兼容的 ZIP 日志包。",
     "loading": "正在读取会话轮次…",
     "loadFailed": "无法读取会话日志：{message}",
@@ -54,12 +55,12 @@
     "noTurns": "当前会话暂无对话轮次，将直接导出完整元数据。",
     "includeSubagents": "包含子智能体日志",
     "includeSubagentsDesc": "检测到 {count} 个关联子会话；按轮次裁剪时仅打包选中轮次涉及的子会话",
-    "rawNative": "直接下载原版日志",
+    "rawNative": "直接导出原版日志",
     "submit": "导出 ZIP",
     "exporting": "正在打包导出…",
-    "successTitle": "Session 日志已开始下载",
-    "successDesc": "正在下载 {filename}（包含 {selected} / {total} 轮对话）。",
-    "toastStarted": "开始下载 {filename}"
+    "successTitle": "Session 日志已开始导出",
+    "successDesc": "正在保存 {filename}（包含 {selected} / {total} 轮对话）。",
+    "toastStarted": "开始导出 {filename}"
   },
   "import": {
     "title": "导入 Session 日志",
@@ -81,47 +82,13 @@
     "workspaceLabel": "目标工作区",
     "chooseWorkspace": "选择一个工作区",
     "noWorkspaces": "当前没有可用工作区，请先在左侧添加工作区。",
-    "openAfterImport": "导入后立即打开会话",
-    "openAfterImportDesc": "导入完成并刷新侧边栏后，自动切换到新会话视图",
     "submit": "导入会话",
     "progressUploading": "正在上传 {percent}%…",
     "progressReading": "正在校验日志包…",
     "progressAttachments": "正在导入附件 {done}/{total}…",
     "progressWriting": "正在写入原生会话 {done}/{total}…",
     "progressAttaching": "正在关联工作区…",
-    "doneTitle": "会话导入成功",
-    "doneDesc": "已将「{title}」（{turns} 轮对话）原生导入到工作区「{workspace}」。",
-    "openSession": "立即打开会话",
     "toastSuccess": "已导入会话「{title}」",
     "errorTooLarge": "文件大小超出上限（最大允许 {limit}）。"
-  },
-  "settings": {
-    "nav": "会话分享",
-    "saved": "已保存",
-    "interceptNative": {
-      "title": "增强原生「下载 Session 日志」",
-      "desc": "点击会话菜单「下载 Session 日志」或执行 /export 时，打开支持按轮次选择与改标题的导出对话框"
-    },
-    "includeSubagents": {
-      "title": "导出时默认包含子智能体日志",
-      "desc": "同时打包选中轮次关联的 subagents 子会话日志与附件"
-    },
-    "openAfterImport": {
-      "title": "导入完成后自动打开会话",
-      "desc": "导入 Session 日志后自动刷新列表并跳转到新导入的原生会话"
-    },
-    "titleInFilename": {
-      "title": "导出文件名包含会话标题",
-      "desc": "启用后 ZIP 文件名使用 dsh-session-<标题>.zip，关闭则沿用原生 sessionId 命名"
-    },
-    "quickImport": {
-      "title": "快捷导入 Session 日志",
-      "desc": "也可以通过左侧边栏导入按钮、右键工作区菜单或输入 /share import 随时导入",
-      "button": "导入 Session 日志"
-    }
-  },
-  "errors": {
-    "load": "无法加载会话分享配置。",
-    "save": "保存配置失败。"
   }
 }

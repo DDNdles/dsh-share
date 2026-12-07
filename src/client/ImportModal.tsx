@@ -3,15 +3,13 @@ import {
   Button,
   Checkbox,
   fileSizeText,
-  IconCheckCircleOutlineRegular,
   IconChevronDownOutlineRegular,
+  IconDownloadOutlineRegular,
   IconEditOutlineRegular,
   IconFolderCloseRegular,
-  IconUploadOutlineRegular,
   IconWarningOutlineRegular,
   Input,
   Modal,
-  Switch,
   Tag,
 } from '@deepseek-ai/dsh-client-ui-primitives';
 import { previewShareArchive, ShareArchiveError } from '../core/archive.js';
@@ -19,9 +17,7 @@ import { formatTurnRangeSpec } from '../core/turns.js';
 import {
   DEFAULT_MAX_UPLOAD_BYTES,
   type ArchivePreviewResult,
-  type ShareImportResult,
   type ShareLimits,
-  type ShareSettings,
 } from '../core/types.js';
 import { uploadSessionArchive, type ImportUploadProgress } from './rpc.js';
 
@@ -37,7 +33,6 @@ interface WorkspaceItem {
 export interface ImportModalProps {
   ctx: any;
   initialWorkspaceId?: string;
-  settings: ShareSettings;
   limits: ShareLimits | null;
   t: Translator;
   useWorkspaces?: <T>(selector: (state: { items: readonly WorkspaceItem[] }) => T) => T;
@@ -49,8 +44,7 @@ export interface ImportModalProps {
 
 type ModalPhase =
   | { readonly kind: 'editing'; readonly error: string | null }
-  | { readonly kind: 'running'; readonly progress: ImportUploadProgress }
-  | { readonly kind: 'done'; readonly result: ShareImportResult; readonly workspaceTitle: string };
+  | { readonly kind: 'running'; readonly progress: ImportUploadProgress };
 
 function useFallbackWorkspaces(ctx: any): readonly WorkspaceItem[] {
   const [items, setItems] = useState<readonly WorkspaceItem[]>(() => {
@@ -71,7 +65,6 @@ function useFallbackWorkspaces(ctx: any): readonly WorkspaceItem[] {
 export function ImportModal({
   ctx,
   initialWorkspaceId,
-  settings,
   limits,
   t,
   useWorkspaces,
@@ -123,7 +116,6 @@ export function ImportModal({
   const [titleDraft, setTitleDraft] = useState('');
   const [showTurnFilter, setShowTurnFilter] = useState(false);
   const [selectedTurns, setSelectedTurns] = useState<Set<number>>(new Set());
-  const [openAfterImport, setOpenAfterImport] = useState(settings.openAfterImport);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [phase, setPhase] = useState<ModalPhase>({ kind: 'editing', error: null });
 
@@ -238,21 +230,12 @@ export function ImportModal({
       }
 
       const imported = answer.value;
-      if (openAfterImport) {
-        handleOpenImportedSession(imported.sessionId);
-        onNotify(
-          t('import.toastSuccess', { title: imported.title || imported.sessionId }),
-          'success',
-        );
-        onClose();
-        return;
-      }
-
-      setPhase({
-        kind: 'done',
-        result: imported,
-        workspaceTitle: selectedWorkspace.title,
-      });
+      handleOpenImportedSession(imported.sessionId);
+      onNotify(
+        t('import.toastSuccess', { title: imported.title || imported.sessionId }),
+        'success',
+      );
+      onClose();
     } catch (err: unknown) {
       if (ac.signal.aborted) return;
       setPhase({
@@ -297,71 +280,6 @@ export function ImportModal({
     return {};
   };
 
-  if (phase.kind === 'done') {
-    const { result, workspaceTitle } = phase;
-    return (
-      <Modal
-        open
-        onClose={closeSafely}
-        closeLabel={t('common.close')}
-        title={t('import.title')}
-        className="dshs-modal"
-        footer={
-          <div className="dshs-footer-wrap">
-            <div className="dshs-footer-right">
-              <Button variant="outline" onClick={closeSafely}>
-                {t('common.done')}
-              </Button>
-              <Button
-                variant="primary"
-                onClick={() => {
-                  handleOpenImportedSession(result.sessionId);
-                  closeSafely();
-                }}
-              >
-                {t('import.openSession')}
-              </Button>
-            </div>
-          </div>
-        }
-      >
-        <div className="dshs-body">
-          <div className="dshs-summary-card" role="status">
-            <div className="dshs-summary-title">
-              <IconCheckCircleOutlineRegular size={18} />
-              <span>{t('import.doneTitle')}</span>
-            </div>
-            <div className="dshs-hint">
-              {t('import.doneDesc', {
-                title: result.title || result.sessionId,
-                workspace: workspaceTitle,
-                turns: String(result.turnCount),
-              })}
-            </div>
-            <div className="dshs-meta-tags">
-              <Tag tone="quiet">{t('import.metaTurns', { count: String(result.turnCount) })}</Tag>
-              {result.importedImages > 0 && (
-                <Tag tone="quiet">{t('import.metaImages', { count: String(result.importedImages) })}</Tag>
-              )}
-              {result.importedFiles > 0 && (
-                <Tag tone="quiet">{t('import.metaFiles', { count: String(result.importedFiles) })}</Tag>
-              )}
-              {result.subagentCount > 0 && (
-                <Tag tone="quiet">{t('import.metaSubagents', { count: String(result.subagentCount) })}</Tag>
-              )}
-            </div>
-          </div>
-          {result.warnings.length > 0 && (
-            <div className="dshs-warning">
-              <IconWarningOutlineRegular size={15} />
-              <span>{result.warnings.join(' · ')}</span>
-            </div>
-          )}
-        </div>
-      </Modal>
-    );
-  }
-
   return (
     <Modal
       open
@@ -379,7 +297,7 @@ export function ImportModal({
             <Button
               variant="primary"
               disabled={!canSubmit}
-              icon={<IconUploadOutlineRegular size={15} />}
+              icon={<IconDownloadOutlineRegular size={15} />}
               onClick={() => void handleImport()}
             >
               {phase.kind === 'running' ? progressLabel(phase.progress) : t('import.submit')}
@@ -430,7 +348,7 @@ export function ImportModal({
               }}
             >
               <div className="dshs-dropzone-icon">
-                <IconUploadOutlineRegular size={22} />
+                <IconDownloadOutlineRegular size={22} />
               </div>
               <span>{t('import.dropHint')}</span>
               <span className="dshs-hint">{t('import.acceptHint')}</span>
@@ -616,20 +534,6 @@ export function ImportModal({
           {workspaces.length === 0 && (
             <span className="dshs-hint">{t('import.noWorkspaces')}</span>
           )}
-        </div>
-
-        {/* Open After Import Toggle */}
-        <div className="dshs-option-row">
-          <div className="dshs-option-text">
-            <span className="dshs-label">{t('import.openAfterImport')}</span>
-            <span className="dshs-hint">{t('import.openAfterImportDesc')}</span>
-          </div>
-          <Switch
-            checked={openAfterImport}
-            disabled={running}
-            label={t('import.openAfterImport')}
-            onChange={setOpenAfterImport}
-          />
         </div>
 
         {phase.kind === 'running' && (

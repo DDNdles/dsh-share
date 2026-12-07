@@ -1,6 +1,6 @@
 {
   "name": "dsh-share",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Selective session log export (by turns & custom title) and native session import for DeepSeek Harness",
   "icon": "./icon.svg",
@@ -77,8 +77,7 @@
         "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-context-menu",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-settings"
+        "@deepseek-ai/dsh-client-ui-layout"
       ]
     }
   },
