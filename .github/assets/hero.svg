@@ -8,7 +8,7 @@
   </g>
   <!-- Eyebrow -->
   <rect x="56" y="50" width="8" height="8" fill="#1F5FC9"/>
-  <text x="76" y="58.5" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#6B6F76">DEEPSEEK HARNESS · PLUGIN · v0.1.3</text>
+  <text x="76" y="58.5" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#6B6F76">DEEPSEEK HARNESS · PLUGIN · v0.1.4</text>
   <!-- Icon Tile (frameless share-arrow inside clean white tile) -->
   <rect x="56" y="82" width="54" height="54" rx="12" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="1.2"/>
   <g transform="translate(68 94) scale(1.875)">

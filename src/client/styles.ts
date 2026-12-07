@@ -329,7 +329,7 @@ export const SHARE_CSS = `
   gap: 6px;
 }
 
-/* Workspace picker button matching official ImportSessions */
+/* Workspace picker button & width-matched native Menu */
 .dshs-workspace-btn {
   display: inline-flex;
   align-items: center;
@@ -344,13 +344,18 @@ export const SHARE_CSS = `
   font: inherit;
   cursor: pointer;
   text-align: left;
-  transition: background-color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 @media (hover: hover) {
   .dshs-workspace-btn:hover:not(:disabled) {
     background: var(--dsw-alias-interactive-bg-hover);
   }
+}
+
+.dshs-workspace-btn[aria-expanded="true"] {
+  border-color: var(--dsw-alias-brand-primary, #3a7be0);
+  background: var(--dsw-alias-interactive-bg-hover);
 }
 
 .dshs-workspace-btn:disabled {
@@ -369,10 +374,78 @@ export const SHARE_CSS = `
 .dshs-workspace-path {
   font-size: 11px;
   color: var(--dsw-alias-label-tertiary);
-  max-width: 220px;
+  max-width: 240px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.dshs-workspace-chevron {
+  flex-shrink: 0;
+  color: var(--dsw-alias-label-secondary);
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dshs-workspace-btn[aria-expanded="true"] .dshs-workspace-chevron {
+  transform: rotate(180deg);
+}
+
+.dshs-workspace-menu[data-match-anchor-width] {
+  width: min(anchor-size(width), calc(100vw - 24px));
+  max-width: min(anchor-size(width), calc(100vw - 24px));
+  max-height: min(228px, calc(100dvh - 48px));
+  border-radius: var(--dsw-radius-md, 10px);
+  padding: 5px;
+  transform-origin: bottom center;
+  animation: dshs-menu-pop-up 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes dshs-menu-pop-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dshs-workspace-menu[data-match-anchor-width] {
+    animation: none;
+  }
+  .dshs-workspace-chevron {
+    transition: none;
+  }
+}
+
+.dshs-ws-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.dshs-ws-menu-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dshs-ws-menu-path {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--dsw-alias-label-tertiary);
 }
 
 .dshs-alert {

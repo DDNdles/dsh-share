@@ -7,6 +7,7 @@ declare module '@deepseek-ai/dsh-client-ui-primitives' {
     KeyboardEventHandler,
     ReactNode,
     RefAttributes,
+    RefObject,
   } from 'react';
 
   export interface IconProps {
@@ -72,6 +73,36 @@ declare module '@deepseek-ai/dsh-client-ui-primitives' {
     disabled?: boolean;
     title?: string | undefined;
     className?: string | undefined;
+  }): JSX.Element;
+
+  export interface MenuEntry {
+    readonly id: string;
+    readonly label: ReactNode;
+    readonly icon?: ReactNode;
+    readonly disabled?: boolean;
+    readonly danger?: boolean;
+  }
+
+  export function Menu(props: {
+    open: boolean;
+    anchor: ReactNode;
+    items?: readonly MenuEntry[];
+    children?: ReactNode;
+    selectedId?: string;
+    onSelect?: (id: string) => void;
+    onClose: () => void;
+    align?: 'start' | 'end';
+    side?: 'bottom' | 'top' | 'right';
+    portal?: boolean;
+    dense?: boolean;
+    compact?: boolean;
+    autoFocus?: boolean;
+    selection?: 'check' | 'fill';
+    anchorRef?: RefObject<HTMLElement | null>;
+    minWidthFromAnchor?: boolean;
+    footer?: readonly MenuEntry[];
+    className?: string;
+    listClassName?: string;
   }): JSX.Element;
 
   export function Modal(props: {

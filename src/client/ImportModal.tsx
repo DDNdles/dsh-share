@@ -9,8 +9,10 @@ import {
   IconFolderCloseRegular,
   IconWarningOutlineRegular,
   Input,
+  Menu,
   Modal,
   Tag,
+  type MenuEntry,
 } from '@deepseek-ai/dsh-client-ui-primitives';
 import { previewShareArchive, ShareArchiveError } from '../core/archive.js';
 import { formatTurnRangeSpec } from '../core/turns.js';
@@ -146,6 +148,20 @@ export function ImportModal({
   const selectedWorkspace = useMemo(
     () => workspaces.find((w) => w.workspaceId === workspaceId),
     [workspaceId, workspaces],
+  );
+
+  const workspaceMenuItems = useMemo<readonly MenuEntry[]>(
+    () => workspaces.map((w) => ({
+      id: w.workspaceId,
+      icon: <IconFolderCloseRegular size={16} />,
+      label: (
+        <span className="dshs-ws-menu-row" title={w.path}>
+          <span className="dshs-ws-menu-name">{w.title}</span>
+          {w.path && <span className="dshs-ws-menu-path">{w.path}</span>}
+        </span>
+      ),
+    })),
+    [workspaces],
   );
 
   const inspectPickedFile = async (picked: File) => {
@@ -508,52 +524,42 @@ export function ImportModal({
         {/* Target Workspace Picker */}
         <div className="dshs-section">
           <span className="dshs-label">{t('import.workspaceLabel')}</span>
-          {renderFactorySlot ? (
-            <>
-              <button
-                ref={workspaceBtnRef}
-                type="button"
-                className="dshs-workspace-btn"
-                disabled={running || workspaces.length === 0}
-                aria-haspopup="menu"
-                aria-expanded={pickerOpen}
-                title={selectedWorkspace?.path}
-                onClick={() => setPickerOpen((open) => !open)}
-              >
-                <IconFolderCloseRegular size={16} />
-                <span className="dshs-workspace-title">
-                  {selectedWorkspace?.title ?? t('import.chooseWorkspace')}
-                </span>
-                {selectedWorkspace?.path && (
-                  <span className="dshs-workspace-path">{selectedWorkspace.path}</span>
-                )}
-                <IconChevronDownOutlineRegular size={14} />
-              </button>
-              {renderFactorySlot('workspace.picker', {
-                open: pickerOpen,
-                anchorRef: workspaceBtnRef,
-                selectedId: workspaceId,
-                onPick: (id: string) => {
-                  setWorkspaceId(id);
-                  setPickerOpen(false);
-                },
-                onClose: () => setPickerOpen(false),
-              })}
-            </>
-          ) : (
-            <select
-              className="dshs-workspace-btn"
-              value={workspaceId ?? ''}
-              disabled={running || workspaces.length === 0}
-              onChange={(e) => setWorkspaceId(e.target.value || undefined)}
-            >
-              {workspaces.map((w) => (
-                <option key={w.workspaceId} value={w.workspaceId}>
-                  {w.title} ({w.path})
-                </option>
-              ))}
-            </select>
-          )}
+          <button
+            ref={workspaceBtnRef}
+            type="button"
+            className="dshs-workspace-btn"
+            disabled={running || workspaces.length === 0}
+            aria-haspopup="menu"
+            aria-expanded={pickerOpen}
+            title={selectedWorkspace?.path}
+            onClick={() => setPickerOpen((open) => !open)}
+          >
+            <IconFolderCloseRegular size={16} />
+            <span className="dshs-workspace-title">
+              {selectedWorkspace?.title ?? t('import.chooseWorkspace')}
+            </span>
+            {selectedWorkspace?.path && (
+              <span className="dshs-workspace-path">{selectedWorkspace.path}</span>
+            )}
+            <IconChevronDownOutlineRegular size={14} className="dshs-workspace-chevron" />
+          </button>
+          <Menu
+            open={pickerOpen && workspaces.length > 0}
+            anchor={null}
+            anchorRef={workspaceBtnRef}
+            portal
+            minWidthFromAnchor
+            side="top"
+            align="start"
+            listClassName="dshs-workspace-menu"
+            selectedId={workspaceId}
+            items={workspaceMenuItems}
+            onSelect={(id) => {
+              setWorkspaceId(id);
+              setPickerOpen(false);
+            }}
+            onClose={() => setPickerOpen(false)}
+          />
           {workspaces.length === 0 && (
             <span className="dshs-hint">{t('import.noWorkspaces')}</span>
           )}
